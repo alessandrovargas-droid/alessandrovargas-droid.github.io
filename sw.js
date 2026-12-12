@@ -6,7 +6,7 @@
    na ativacao; basta fechar e reabrir o app para atualizar. Os dados
    (localStorage) nao sao tocados. */
 const APP_VERSION = "1.17";
-const CACHE_NAME = "alvo-iphone-v" + APP_VERSION;
+const CACHE_NAME = "alvo-iphone-v1.17.1"; /* app 1.17 final (responsivo): cache novo p/ atualizar no aparelho */
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",
