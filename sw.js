@@ -1,12 +1,12 @@
-/* ALVo — service worker da versao iPhone (PWA), app 1.17.
+/* ALVo — service worker da versao iPhone (PWA), app 1.18.
    Cache-first do app shell: depois da primeira abertura (com internet,
    em endereco HTTPS), o ALVo abre offline pela tela inicial.
    Ao lancar versao nova, troque o numero da versao abaixo (e o
    APP_VERSION no index.html): o cache novo entra e o antigo e apagado
    na ativacao; basta fechar e reabrir o app para atualizar. Os dados
    (localStorage) nao sao tocados. */
-const APP_VERSION = "1.17";
-const CACHE_NAME = "alvo-iphone-v1.17.1"; /* app 1.17 final (responsivo): cache novo p/ atualizar no aparelho */
+const APP_VERSION = "1.18";
+const CACHE_NAME = "alvo-iphone-v1.18"; /* app 1.18: cache novo p/ atualizar no aparelho */
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",

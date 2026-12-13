@@ -33,7 +33,7 @@
   header h1 .o{color:#F97316;}
   header .tagline{margin:6px 0 0 2px; font-size:12px; font-weight:700; letter-spacing:2.2px; color:#A7D7BC; white-space:nowrap;}
   .tabs{display:flex; gap:6px; margin-top:14px;}
-  .tab{flex:1; min-width:0; padding:11px 1px; font-size:12.5px; font-weight:700; border:none; border-radius:10px; cursor:pointer; background:rgba(255,255,255,.18); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .tab{flex:1; min-width:0; padding:11px 1px; font-size:12px; font-weight:700; border:none; border-radius:10px; cursor:pointer; background:rgba(255,255,255,.18); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .tab.active{background:#fff; color:var(--green-dark);}
   .tab:active{transform:scale(.98);}
   .wrap{max-width:920px; margin:0 auto; padding:16px 16px 150px;}
@@ -247,8 +247,8 @@
     header .brand svg{width:48px; height:48px; border-radius:11px;}
     header h1{font-size:30px;}
     header .tagline{font-size:9.5px; letter-spacing:1.2px; margin-top:4px;}
-    .tabs{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px;}
-    .tab{padding:10px 2px; font-size:13px; min-height:46px;}
+    .tabs{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;}
+    .tab{flex:1 1 21%; padding:10px 1px; font-size:12.5px; min-height:46px;}
     .wrap{padding:12px 12px 176px;}
     .company-bar{margin-top:12px; padding:10px 12px;}
     .company-bar .company-name{font-size:24px;}
@@ -298,11 +298,41 @@
     #license-code{font-size:13px;}
     .empty{padding:36px 14px;}
   }
+  /* Hoje (1.18) */
+  .today-summary{display:flex; gap:10px; margin-bottom:14px;}
+  .today-summary .stat{text-align:left;}
+  .today-group-title{font-size:18px; font-weight:800; margin:20px 0 10px; color:var(--green-dark);}
+  .today-item{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:10px; cursor:pointer;}
+  .today-item.overdue{border-color:#ecc9c4; background:#fdf4f2;}
+  .today-item h3{margin:0 0 3px; font-size:18px; overflow-wrap:anywhere;}
+  .today-item .meta{color:var(--muted); font-size:15px; line-height:1.5; overflow-wrap:anywhere;}
+  .today-acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;}
+  .today-acts .btn{min-height:46px;}
+  .btn.whatsapp{background:#e6f6ec; color:#116b3a; border-color:#bfe0cd;}
+  .backup-card{background:var(--amber-bg); border:1.5px solid #ecd9a8; color:#6d5312; border-radius:var(--radius); padding:16px; margin-bottom:16px; line-height:1.55;}
+  .backup-card b{color:#5c450d;}
+  .backup-card .btn{margin-top:12px; width:100%; min-height:54px;}
+  .backup-note{margin-top:12px; background:#eef6f1; color:var(--green-dark); border:1px solid #cfe3d6; border-radius:10px; padding:12px; font-weight:600; font-size:15.5px; line-height:1.5;}
+  .backup-note .btn{margin-top:10px; width:100%; min-height:52px;}
+  /* Enviar pedido (1.18) */
+  .send-order{margin-top:10px; background:#f7faf8; border:1.5px solid var(--border); border-radius:12px; padding:12px;}
+  .send-order p{margin:0 0 10px; font-size:15px; color:var(--muted); line-height:1.5;}
+  .send-order .send-acts{display:flex; gap:8px; flex-wrap:wrap;}
+  .send-order .btn{flex:1 1 45%; min-height:52px;}
+  .visit .vacts{flex-wrap:wrap;}
+  /* Foto do produto (1.18) */
+  .product-head{display:flex; gap:14px; align-items:flex-start;}
+  .product-head-main{flex:1; min-width:0;}
+  .product-thumb{width:68px; height:68px; flex:none; object-fit:cover; border-radius:12px; border:1px solid var(--border); background:#eef1ef;}
+  .pick-thumb{width:50px; height:50px; flex:none; object-fit:cover; border-radius:10px; border:1px solid var(--border); background:#eef1ef;}
+  .product-pick .pick-main{flex:1; text-align:left;}
+  .product-photo-preview{display:block; max-width:100%; max-height:240px; width:auto; height:auto; border-radius:12px; border:1px solid var(--border); margin-top:10px; object-fit:contain; background:#eef1ef;}
+  input[type=file]{width:100%; padding:12px; font-size:16px; border:1.5px dashed var(--border); border-radius:12px; background:#fbfcfb; font-family:inherit;}
   @media (max-width:400px){
     header .brand svg{width:42px; height:42px;}
     header h1{font-size:27px;}
     header .tagline{font-size:8.5px; letter-spacing:.8px;}
-    .tab{font-size:12.5px;}
+    .tab{font-size:12px;}
     .stat b{font-size:19px;}
     .company-bar .company-name{font-size:22px;}
   }
@@ -330,7 +360,8 @@
     <button type="button" class="btn" id="btn-switch-company">🔄 Trocar empresa</button>
   </div>
   <nav class="tabs" id="main-tabs">
-    <button class="tab active" data-tab="view-list">👥 Clientes</button>
+    <button class="tab active" data-tab="view-today">🏠 Hoje</button>
+    <button class="tab" data-tab="view-list">👥 Clientes</button>
     <button class="tab" data-tab="view-trips">🧳 Viagens</button>
     <button class="tab" data-tab="view-products">📦 Produtos</button>
     <button class="tab" data-tab="view-expenses">💸 Despesas</button>
@@ -400,8 +431,16 @@
     </div>
   </section>
 
+  <!-- HOJE -->
+  <section id="view-today">
+    <div class="view-head">
+      <h2>🏠 Hoje</h2>
+    </div>
+    <div id="today-content"></div>
+  </section>
+
   <!-- LISTA -->
-  <section id="view-list">
+  <section id="view-list" class="hidden">
     <div class="toolbar">
       <input type="search" id="search" placeholder="🔍 Buscar por nome, empresa, cidade ou bairro..." autocomplete="off">
     </div>
@@ -613,6 +652,13 @@
         <label for="f-product-value">Valor de cada um (R$, opcional)</label>
         <input type="text" id="f-product-value" inputmode="decimal" autocomplete="off" placeholder="Ex.: 25,90">
         <p class="hint">Este valor entra automaticamente no pedido da visita, mas você pode mudar o valor na hora da venda sem alterar o cadastro.</p>
+        <label for="f-product-photo">Foto do produto (opcional)</label>
+        <input type="file" id="f-product-photo" accept="image/*">
+        <img id="product-photo-preview" class="product-photo-preview hidden" alt="Foto do produto">
+        <div class="menu-row hidden" id="product-photo-actions">
+          <button type="button" class="btn danger" id="btn-remove-product-photo">🗑 Remover foto</button>
+        </div>
+        <p class="hint">A foto é opcional: use só se quiser. Ela ocupa espaço no aparelho e deixa o backup maior. Para trocar a foto, escolha outra imagem acima; o ALVo diminui a foto sozinho antes de guardar.</p>
         <div class="form-actions">
           <button type="button" class="btn" id="btn-cancel-product">Cancelar</button>
           <button type="submit" class="btn primary">💾 Salvar produto</button>
@@ -825,6 +871,7 @@
         <button type="button" class="btn" id="btn-license-remove">Remover licença deste aparelho</button>
       </div>
       <div class="section-title">💾 Backup</div>
+      <div id="backup-reminder-settings"></div>
       <p class="hint">Os arquivos de backup são salvos na pasta <b>Downloads</b>. Você pode fazer o backup de tudo junto ou separado. O de <b>clientes</b> leva <b>só o cadastro</b> (nome, contato, endereço...), <b>sem as visitas</b> — bom para um vendedor novo começar do zero já com os clientes e produtos. As visitas, pedidos e fechamentos ficam <b>só no backup total</b>. Guarde os arquivos em outro lugar também (e-mail, Drive etc.).</p>
       <div class="backup-actions">
         <button type="button" class="btn primary" id="btn-backup-total">💾 Backup total — tudo, incluindo visitas</button>
@@ -849,7 +896,7 @@
 "use strict";
 /* ============ Dados (tudo local, offline) ============ */
 const KEY = "cv_data_v1";
-const APP_VERSION = "1.17";
+const APP_VERSION = "1.18";
 let data = load();
 let currentCompanyId = null;
 let companyFormMode = "create"; /* create | edit | migrate | first */
@@ -900,6 +947,13 @@ function normalizeProductTypes(list){
     });
   return out;
 }
+function validProductPhoto(foto){
+  return typeof foto === "string"
+    && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/.test(foto);
+}
+function productPhotoSrc(p){
+  return (p && validProductPhoto(p.foto)) ? p.foto : "";
+}
 function normalizeProducts(list){
   if(!Array.isArray(list)) return [];
   const seen = {};
@@ -910,7 +964,7 @@ function normalizeProducts(list){
       if(!id || seen[id]) id = uid();
       seen[id] = true;
       const valor = parseNum(p.valor);
-      return {
+      const produto = {
         id: id,
         codigo: String(p.codigo||"").trim(),
         nome: String(p.nome||"").trim(),
@@ -918,6 +972,8 @@ function normalizeProducts(list){
         tipo: cleanTypeName(p.tipo),
         empresaId: String(p.empresaId||"")
       };
+      if(validProductPhoto(p.foto)) produto.foto = p.foto;
+      return produto;
     });
 }
 function validPercent(raw){
@@ -1132,6 +1188,7 @@ function resetCompanyContext(){
   if(productSearch) productSearch.value = "";
 }
 function renderCompanyScopedViews(){
+  renderToday();
   renderList();
   renderTrips();
   renderProducts();
@@ -1279,6 +1336,7 @@ function monthSales(monthKey){
 
 /* ============ Navegação ============ */
 const VIEWS = ["view-activation","view-companies","view-company-form",
+               "view-today",
                "view-list","view-client-form","view-detail","view-visit-form",
                "view-trips","view-trip-form","view-trip-detail",
                "view-products","view-product-form",
@@ -1286,6 +1344,7 @@ const VIEWS = ["view-activation","view-companies","view-company-form",
                "view-report","view-settings"];
 const TAB_OF = {
   "view-activation":null, "view-companies":null, "view-company-form":null,
+  "view-today":"view-today",
   "view-list":"view-list", "view-client-form":"view-list",
   "view-detail":"view-list", "view-visit-form":"view-list",
   "view-trips":"view-trips", "view-trip-form":"view-trips",
@@ -1321,6 +1380,7 @@ document.querySelectorAll(".tab").forEach(t=>{
     if(!licenseInfo){ showActivation(); return; }
     if(!currentCompany()){ openCompanyPicker(); return; }
     const v = t.getAttribute("data-tab");
+    if(v === "view-today") renderToday();
     if(v === "view-list") renderList();
     if(v === "view-trips") renderTrips();
     if(v === "view-products") renderProducts();
@@ -1375,7 +1435,7 @@ function selectCompany(id){
   currentCompanyId = id;
   resetCompanyContext();
   renderCompanyScopedViews();
-  show("view-list");
+  show("view-today");
   toast(trocou ? "Empresa selecionada: " + empresa.nome : "Você está na empresa " + empresa.nome + ".");
 }
 function openCompanyForm(id, mode, returnTo){
@@ -1495,7 +1555,7 @@ document.getElementById("btn-new-company").addEventListener("click", ()=>{
   openCompanyForm(null, (data.empresas||[]).length ? "create" : "first", "picker");
 });
 document.getElementById("btn-back-current-company").addEventListener("click", ()=>{
-  if(currentCompany()){ renderList(); show("view-list"); }
+  if(currentCompany()){ renderToday(); show("view-today"); }
 });
 document.getElementById("btn-back-companies").addEventListener("click", closeCompanyForm);
 document.getElementById("btn-cancel-company").addEventListener("click", closeCompanyForm);
@@ -1560,6 +1620,253 @@ document.getElementById("company-form").addEventListener("submit", e=>{
     toast("Empresa cadastrada: " + nome + ". Toque nela para entrar.");
   }
 });
+
+
+/* ============ Hoje, lembrete de backup e enviar pedido (1.18) ============ */
+const BACKUP_KEY = "alvo_ultimo_backup";
+function daysBetweenISO(deISO, ateISO){
+  const a = parseISODate(deISO), b = parseISODate(ateISO);
+  if(!a || !b) return null;
+  return Math.round((Date.UTC(b.y,b.m-1,b.d) - Date.UTC(a.y,a.m-1,a.d)) / 86400000);
+}
+function diasTexto(n){
+  return n + (n === 1 ? " dia" : " dias");
+}
+/* Número de WhatsApp com DDI 55 quando faltar; null se curto demais. */
+function whatsappNumber(telefone){
+  const d = String(telefone||"").replace(/\D/g,"");
+  if(d.length < 10) return null;
+  if(d.length <= 11) return "55" + d;
+  return d;
+}
+function whatsappUrl(telefone, texto){
+  const numero = whatsappNumber(telefone);
+  const base = numero ? "https://wa.me/" + numero : "https://wa.me/";
+  return base + "?text=" + encodeURIComponent(texto || "");
+}
+function classifyToday(clients, today){
+  today = today || todayISO();
+  const limite7 = addDaysISO(today, 7);
+  const grupos = { atrasadas: [], hoje: [], proximos7: [], semVisita30: [] };
+  (clients || []).forEach(c=>{
+    const od = overdueNext(c);
+    const nx = nextVisit(c);
+    if(od) grupos.atrasadas.push({ cliente: c, data: od, dias: daysBetweenISO(od, today) });
+    if(nx === today) grupos.hoje.push({ cliente: c, data: nx, dias: 0 });
+    else if(nx && nx > today && nx <= limite7)
+      grupos.proximos7.push({ cliente: c, data: nx, dias: daysBetweenISO(today, nx) });
+    const lv = lastVisit(c);
+    if(!lv || !(c.visits || []).length){
+      grupos.semVisita30.push({ cliente: c, data: null, dias: null, nunca: true });
+    } else {
+      const dias = daysBetweenISO(lv.data, today);
+      if(dias != null && dias >= 30)
+        grupos.semVisita30.push({ cliente: c, data: lv.data, dias: dias, nunca: false });
+    }
+  });
+  const porNome = (a,b)=> (a.cliente.empresa||"").localeCompare(b.cliente.empresa||"", "pt-BR");
+  grupos.atrasadas.sort((a,b)=> (a.data < b.data ? -1 : a.data > b.data ? 1 : porNome(a,b)));
+  grupos.hoje.sort(porNome);
+  grupos.proximos7.sort((a,b)=> (a.data < b.data ? -1 : a.data > b.data ? 1 : porNome(a,b)));
+  grupos.semVisita30.sort((a,b)=>{
+    if(a.nunca !== b.nunca) return a.nunca ? -1 : 1;
+    if(a.data && b.data && a.data !== b.data) return a.data < b.data ? -1 : 1;
+    return porNome(a,b);
+  });
+  return grupos;
+}
+function lastBackupISO(){
+  try {
+    const raw = localStorage.getItem(BACKUP_KEY);
+    return (raw && parseISODate(raw)) ? raw : null;
+  } catch(e){ return null; }
+}
+function backupReminderNeeded(today){
+  const ultimo = lastBackupISO();
+  if(!ultimo) return true;
+  const dias = daysBetweenISO(ultimo, today || todayISO());
+  return dias == null || dias > 7;
+}
+function markBackupExported(){
+  try { localStorage.setItem(BACKUP_KEY, todayISO()); } catch(e){}
+}
+function backupReminderText(){
+  const ultimo = lastBackupISO();
+  if(!ultimo)
+    return "Você ainda não fez backup neste aparelho. Faça um backup para não perder seus clientes e visitas se o aparelho quebrar.";
+  const dias = daysBetweenISO(ultimo, todayISO());
+  return "Seu último backup foi em " + fmtDate(ultimo)
+    + (dias != null && dias > 0 ? " (há " + diasTexto(dias) + ")" : "")
+    + ". Faça um backup novo para guardar os dados recentes.";
+}
+function backupReminderHtml(){
+  if(!backupReminderNeeded()) return "";
+  return '<div class="backup-card"><b>💾 Lembrete de backup</b><br>'
+    + esc(backupReminderText())
+    + '<button type="button" class="btn primary" data-backup-now="1">💾 Fazer backup total agora</button></div>';
+}
+function attachBackupButtons(root){
+  if(!root) return;
+  root.querySelectorAll("[data-backup-now]").forEach(b=>
+    b.addEventListener("click", ()=> exportBackup("total")));
+}
+function renderBackupSettings(){
+  const box = document.getElementById("backup-reminder-settings");
+  if(!box) return;
+  const ultimo = lastBackupISO();
+  if(backupReminderNeeded()){
+    box.innerHTML = '<div class="backup-note"><b>💾 Lembrete de backup:</b> '
+      + esc(backupReminderText())
+      + '<button type="button" class="btn primary" data-backup-now="1">💾 Fazer backup total agora</button></div>';
+  } else {
+    box.innerHTML = '<div class="backup-note">✅ Último backup: <b>'
+      + fmtDate(ultimo) + '</b>. Está em dia.</div>';
+  }
+  attachBackupButtons(box);
+}
+function todayItemHtml(item, kind){
+  const c = item.cliente;
+  let quando = "";
+  if(kind === "atrasadas")
+    quando = "⚠️ Marcada para " + fmtDate(item.data) + " • atrasada há " + diasTexto(item.dias);
+  else if(kind === "hoje")
+    quando = "📅 Marcada para hoje (" + fmtDate(item.data) + ")";
+  else if(kind === "proximos7")
+    quando = "📅 Marcada para " + fmtDate(item.data) + " • em " + diasTexto(item.dias);
+  else if(item.nunca)
+    quando = "🕐 Nunca visitado";
+  else
+    quando = "🕐 Última visita: " + fmtDate(item.data) + " • há " + diasTexto(item.dias);
+  const tel = whatsappNumber(c.telefone);
+  const maps = mapsDirectionsUrl(c);
+  let acts = "";
+  if(tel) acts += '<a class="btn small whatsapp" href="https://wa.me/' + esc(tel) + '">💬 WhatsApp</a>';
+  if(maps) acts += '<a class="btn small maps" href="' + esc(maps) + '">📍 Como chegar</a>';
+  return '<div class="today-item' + (kind === "atrasadas" ? " overdue" : "")
+    + '" data-today-client="' + esc(c.id) + '">'
+    + '<h3>' + esc(c.empresa) + '</h3>'
+    + '<div class="meta">'
+    + (c.cidade ? '📍 ' + esc(c.cidade) + '<br>' : '')
+    + esc(quando)
+    + '</div>'
+    + (acts ? '<div class="today-acts">' + acts + '</div>' : '')
+    + '</div>';
+}
+function renderToday(){
+  const box = document.getElementById("today-content");
+  if(!box) return;
+  if(!currentCompany()){
+    box.innerHTML = '<div class="empty">Escolha uma empresa para ver o seu dia.</div>';
+    return;
+  }
+  const today = todayISO();
+  const grupos = classifyToday(companyClients(), today);
+  const mes = monthSales(today.slice(0,7));
+  let html = backupReminderHtml();
+  html += '<div class="today-summary">'
+    + '<div class="stat"><b class="money">' + fmtMoney(mes.vendas) + '</b>'
+    + '<span>vendas fechadas do mês</span></div>'
+    + '<div class="stat"><b class="money">' + fmtMoney(comissaoSobre(mes.vendas)) + '</b>'
+    + '<span>comissão prevista (' + fmtPercent(comissaoPercentual()) + ')</span></div>'
+    + '</div>';
+  const total = grupos.atrasadas.length + grupos.hoje.length
+    + grupos.proximos7.length + grupos.semVisita30.length;
+  if(!companyClients().length){
+    html += '<div class="empty">Nenhum cliente cadastrado ainda para <b>'
+      + esc(currentCompanyName()) + '</b>.<br>Toque na aba <b>👥 Clientes</b> e no botão <b>＋</b> para cadastrar o primeiro.</div>';
+  } else if(!total){
+    html += '<div class="empty">✅ Tudo em dia por aqui!<br>Nenhuma visita atrasada, marcada para hoje ou para os próximos 7 dias, e nenhum cliente sem visita há 30 dias ou mais.</div>';
+  } else {
+    const secoes = [
+      ["atrasadas", "⚠️ Visitas atrasadas"],
+      ["hoje", "📅 Visitas de hoje"],
+      ["proximos7", "🗓️ Próximos 7 dias"],
+      ["semVisita30", "🕐 Sem visita há 30 dias ou mais"]
+    ];
+    secoes.forEach(([kind, titulo])=>{
+      const itens = grupos[kind];
+      if(!itens.length) return;
+      html += '<div class="today-group-title">' + titulo + ' (' + itens.length + ')</div>'
+        + itens.map(item=> todayItemHtml(item, kind)).join("");
+    });
+  }
+  box.innerHTML = html;
+  attachBackupButtons(box);
+  box.querySelectorAll("[data-today-client]").forEach(el=>{
+    el.addEventListener("click", e=>{
+      if(e.target.closest("a")) return; /* atalho: não abre o cliente */
+      openDetail(el.getAttribute("data-today-client"));
+    });
+  });
+}
+/* Texto do pedido para WhatsApp: empresa, cliente, data, itens,
+   total e observações da visita (se houver). */
+function pedidoTexto(cliente, visita){
+  const itens = pedidoItens(visita);
+  const linhas = [
+    "🧾 *Pedido — " + currentCompanyName() + "*",
+    "Cliente: " + ((cliente && cliente.empresa) || ""),
+    "Data: " + fmtDate(visita && visita.data),
+    ""
+  ];
+  itens.forEach(i=>{
+    const qtd = parseNum(i.quantidade), unit = parseNum(i.valorUnitario);
+    linhas.push("• " + fmtQty(qtd) + " × " + (i.descricao || "Item")
+      + " (" + fmtMoney(unit) + ") — " + fmtMoney(qtd * unit));
+  });
+  linhas.push("", "*Total: " + fmtMoney(pedidoTotal(visita)) + "*");
+  const obs = String((visita && visita.obs) || "").trim();
+  if(obs) linhas.push("", "Observações: " + obs);
+  return linhas.join("\n");
+}
+function pedidoWhatsAppUrl(cliente, visita, direto){
+  const texto = pedidoTexto(cliente, visita);
+  if(direto) return whatsappUrl(cliente && cliente.telefone, texto);
+  return "https://wa.me/?text=" + encodeURIComponent(texto);
+}
+function pedidoPdfFilename(cliente, visita){
+  const nome = normCity((cliente && cliente.empresa) || "cliente")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "cliente";
+  return "pedido-" + nome + "-" + String((visita && visita.data) || todayISO()) + ".pdf";
+}
+function pedidoPDF(cliente, visita){
+  const itens = pedidoItens(visita);
+  const subtitulo = "Cliente: " + ((cliente && cliente.empresa) || "")
+    + " • Data: " + fmtDate(visita && visita.data)
+    + (cliente && cliente.cidade ? " • " + cliente.cidade : "");
+  return buildReportPDF({
+    title: "Pedido",
+    companyName: currentCompanyName(),
+    subtitle: [subtitulo],
+    generatedAt: reportGeneratedAt(),
+    kpis: [
+      { label: "Itens", value: String(itens.length), detail: "neste pedido" },
+      { label: "Total do pedido", value: fmtMoney(pedidoTotal(visita)), detail: "soma dos itens" },
+      { label: "Data", value: fmtDate(visita && visita.data), detail: "data da visita" }
+    ],
+    columns: [
+      { label: "Produto", width: 231.28, align: "left" },
+      { label: "Qtd.", width: 60, align: "center" },
+      { label: ["Valor", "unitário"], width: 100, align: "right" },
+      { label: "Total", width: 120, align: "right" }
+    ],
+    rows: itens.map(i=>({
+      cells: [i.descricao || "Item", fmtQty(i.quantidade),
+        fmtMoney(i.valorUnitario),
+        fmtMoney(parseNum(i.quantidade) * parseNum(i.valorUnitario))]
+    })),
+    totals: ["Total do pedido", "", "", fmtMoney(pedidoTotal(visita))],
+    emptyText: "Nenhum item neste pedido"
+  });
+}
+function enviarPedidoPdf(cliente, visita){
+  if(!pedidoItens(visita).length){
+    toast("Esta visita não tem pedido para enviar.");
+    return;
+  }
+  downloadFile(pedidoPdfFilename(cliente, visita),
+    pedidoPDF(cliente, visita), "application/pdf");
+}
 
 /* ============ Lista de clientes ============ */
 function getStats(){
@@ -1667,7 +1974,7 @@ function openDetail(id){
   if(c.contato) meta += "👤 Contato: "+esc(c.contato)+"<br>";
   if(tel){
     meta += "📞 Telefone: <a href=\"tel:"+esc(tel.replace(/[^0-9+]/g,""))+"\">"+esc(tel)+"</a>";
-    if(digits.length>=10) meta += ' · <a href="https://wa.me/55'+esc(digits)+'">WhatsApp</a>';
+    if(whatsappNumber(tel)) meta += ' · <a href="https://wa.me/'+esc(whatsappNumber(tel))+'">WhatsApp</a>';
     meta += "<br>";
   }
   const enderecoCompleto = [c.endereco, c.bairro, c.cidade,
@@ -1699,6 +2006,18 @@ function openDetail(id){
               +" ("+fmtMoney(i.valorUnitario)+") = <b>"+fmtMoney(parseNum(i.quantidade)*parseNum(i.valorUnitario))+"</b>").join("<br>")
           + '<div class="order-total">🧾 Total do pedido: '+fmtMoney(pedidoTotal(v))+'</div></div>';
       }
+      let sendHtml = "";
+      if(itens.length){
+        const telDireto = whatsappNumber(c.telefone);
+        sendHtml = '<div class="send-order hidden" data-send-panel="' + esc(v.id) + '">'
+          + '<p>Enviar este pedido:</p><div class="send-acts">'
+          + (telDireto
+              ? '<a class="btn whatsapp" href="' + esc(pedidoWhatsAppUrl(c, v, true)) + '">💬 WhatsApp do cliente</a>'
+              : '')
+          + '<a class="btn whatsapp" href="' + esc(pedidoWhatsAppUrl(c, v, false)) + '">💬 WhatsApp (escolher contato)</a>'
+          + '<button type="button" class="btn" data-send-pdf="' + esc(v.id) + '">📄 PDF do pedido</button>'
+          + '</div></div>';
+      }
       const dealHtml = v.fechouNegocio
         ? '<div class="deal-box">✅ Fechou negócio'
           + (parseNum(v.valorVenda) > 0 ? ' — '+fmtMoney(v.valorVenda) : '') + '</div>'
@@ -1709,10 +2028,25 @@ function openDetail(id){
         + orderHtml
         + dealHtml
         + (v.proxima ? '<div class="vnext">↪ Próxima visita: <b>'+fmtDate(v.proxima)+'</b></div>' : '')
-        + '<div class="vacts"><button class="btn small" data-edit-visit="'+v.id+'">✏️ Editar</button>'
+        + '<div class="vacts">'
+        + (itens.length
+            ? '<button class="btn small primary" data-send-order="'+v.id+'">📤 Enviar pedido</button>'
+            : '')
+        + '<button class="btn small" data-edit-visit="'+v.id+'">✏️ Editar</button>'
         + '<button class="btn small danger" data-del-visit="'+v.id+'">🗑 Excluir</button></div>'
+        + sendHtml
         + '</div>';
     }).join("");
+    box.querySelectorAll("[data-send-order]").forEach(b=> b.addEventListener("click", ()=>{
+      const painel = box.querySelector('[data-send-panel="' + b.getAttribute("data-send-order") + '"]');
+      if(painel) painel.classList.toggle("hidden");
+    }));
+    box.querySelectorAll("[data-send-pdf]").forEach(b=> b.addEventListener("click", ()=>{
+      const cl = findCompanyClient(currentClientId);
+      const visita = cl && (cl.visits||[]).find(x=>x.id===b.getAttribute("data-send-pdf"));
+      if(cl && visita) enviarPedidoPdf(cl, visita);
+      else toast("Esta visita não tem pedido para enviar.");
+    }));
     box.querySelectorAll("[data-edit-visit]").forEach(b=> b.addEventListener("click", ()=> openVisitForm(currentClientId, b.getAttribute("data-edit-visit"))));
     box.querySelectorAll("[data-del-visit]").forEach(b=> b.addEventListener("click", ()=>{
       const vId = b.getAttribute("data-del-visit");
@@ -1923,7 +2257,11 @@ function renderProducts(){
   }
   box.innerHTML = list.map(p=>{
     const valor = parseNum(p.valor);
+    const foto = productPhotoSrc(p);
     return '<div class="product-card">'
+      + '<div class="product-head">'
+      + (foto ? '<img class="product-thumb" src="'+esc(foto)+'" alt="Foto de '+esc(p.nome)+'">' : '')
+      + '<div class="product-head-main">'
       + '<h2>'+esc(p.nome)+'</h2>'
       + '<div class="badges" style="margin-top:6px;">'
       + (p.codigo
@@ -1936,6 +2274,7 @@ function renderProducts(){
       + (valor > 0
           ? '<div class="price">'+fmtMoney(valor)+'</div>'
           : '<div class="meta" style="margin-top:6px;">Sem valor cadastrado</div>')
+      + '</div></div>'
       + '<div class="product-actions">'
       + '<button class="btn small" data-edit-product="'+esc(p.id)+'">✏️ Editar</button>'
       + '<button class="btn small danger" data-del-product="'+esc(p.id)+'">🗑 Excluir</button>'
@@ -1955,6 +2294,83 @@ function renderProducts(){
       }
     }));
 }
+
+/* Foto do produto (opcional): comprimida no aparelho via canvas
+   (máx. ~800px, JPEG) e guardada como data URI no produto. */
+let productPhotoDraft = "";
+function photoTargetSize(w, h, maxSide){
+  const maior = Math.max(w, h);
+  if(!maior || maior <= maxSide) return { width: w, height: h };
+  const escala = maxSide / maior;
+  return { width: Math.max(1, Math.round(w * escala)),
+           height: Math.max(1, Math.round(h * escala)) };
+}
+function renderProductPhotoPreview(){
+  const img = document.getElementById("product-photo-preview");
+  const acts = document.getElementById("product-photo-actions");
+  if(productPhotoDraft){
+    img.src = productPhotoDraft;
+    img.classList.remove("hidden");
+    acts.classList.remove("hidden");
+  } else {
+    img.removeAttribute("src");
+    img.classList.add("hidden");
+    acts.classList.add("hidden");
+  }
+}
+function compressProductPhoto(file){
+  return new Promise((resolve, reject)=>{
+    function desenhar(source, w, h){
+      try {
+        const tentativas = [[800, 0.82], [800, 0.7], [640, 0.7], [480, 0.65]];
+        let resultado = "";
+        for(const [maxSide, qualidade] of tentativas){
+          const size = photoTargetSize(w, h, maxSide);
+          const canvas = document.createElement("canvas");
+          canvas.width = size.width;
+          canvas.height = size.height;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size.width, size.height);
+          ctx.drawImage(source, 0, 0, size.width, size.height);
+          resultado = canvas.toDataURL("image/jpeg", qualidade);
+          if(resultado.length <= 400000) break;
+        }
+        if(!validProductPhoto(resultado)) reject(new Error("foto-invalida"));
+        else resolve(resultado);
+      } catch(e){ reject(e); }
+    }
+    if(window.createImageBitmap){
+      createImageBitmap(file)
+        .then(bmp=> desenhar(bmp, bmp.width, bmp.height))
+        .catch(()=> viaImagem());
+    } else viaImagem();
+    function viaImagem(){
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = ()=>{ desenhar(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); };
+      img.onerror = ()=>{ URL.revokeObjectURL(url); reject(new Error("foto-invalida")); };
+      img.src = url;
+    }
+  });
+}
+document.getElementById("f-product-photo").addEventListener("change", e=>{
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!file) return;
+  compressProductPhoto(file).then(dataUri=>{
+    productPhotoDraft = dataUri;
+    renderProductPhotoPreview();
+    toast("Foto pronta. Toque em Salvar produto para guardar.");
+  }).catch(()=>{
+    toast("Não foi possível usar essa imagem. Tente outra foto.");
+  });
+});
+document.getElementById("btn-remove-product-photo").addEventListener("click", ()=>{
+  productPhotoDraft = "";
+  renderProductPhotoPreview();
+  toast("Foto removida. Toque em Salvar produto para confirmar.");
+});
 function openProductForm(id){
   const f = document.getElementById("product-form");
   f.reset();
@@ -1969,12 +2385,15 @@ function openProductForm(id){
       parseNum(p.valor) > 0 ? moneyCSV(p.valor) : "";
     document.getElementById("f-product-type-new").value = "";
     fillProductTypeSelect(productTypeName(p));
+    productPhotoDraft = productPhotoSrc(p);
   } else {
     document.getElementById("product-form-title").textContent = "Novo produto";
     document.getElementById("f-product-id").value = "";
     document.getElementById("f-product-type-new").value = "";
     fillProductTypeSelect("");
+    productPhotoDraft = "";
   }
+  renderProductPhotoPreview();
   show("view-product-form");
 }
 document.getElementById("btn-new-product").addEventListener("click", ()=> openProductForm(null));
@@ -2018,18 +2437,31 @@ document.getElementById("product-form").addEventListener("submit", e=>{
       return;
   }
   if(!currentCompany()){ openCompanyPicker(); return; }
+  const dadosAnteriores = JSON.stringify(data);
   const tipo = ensureCompanyProductType(tipoEscolhido);
   if(id){
     const p = findCompanyProduct(id);
-    if(!p) return;
+    if(!p){ data = JSON.parse(dadosAnteriores); return; }
     p.codigo = codigo; p.nome = nome; p.valor = valor; p.tipo = tipo;
-    toast("Produto atualizado.");
+    if(productPhotoDraft) p.foto = productPhotoDraft; else delete p.foto;
   } else {
     data.produtos = data.produtos || [];
-    data.produtos.push({ id: uid(), empresaId: currentCompanyId, codigo: codigo, nome: nome, valor: valor, tipo: tipo });
-    toast("Produto cadastrado.");
+    const novo = { id: uid(), empresaId: currentCompanyId, codigo: codigo, nome: nome, valor: valor, tipo: tipo };
+    if(productPhotoDraft) novo.foto = productPhotoDraft;
+    data.produtos.push(novo);
   }
-  save(); renderProducts(); renderProdutoBusca(); show("view-products");
+  try {
+    save();
+  } catch(err) {
+    /* Sem espaço (geralmente foto demais): volta ao que estava
+       salvo, sem perder o restante dos dados. */
+    data = JSON.parse(dadosAnteriores);
+    renderProducts(); renderProdutoBusca();
+    toast("Não coube salvar: o aparelho está sem espaço para os dados do ALVo (fotos ocupam bastante). Remova a foto deste produto ou de outros produtos e tente de novo. Seus outros dados continuam como estavam.");
+    return;
+  }
+  toast(id ? "Produto atualizado." : "Produto cadastrado.");
+  renderProducts(); renderProdutoBusca(); show("view-products");
 });
 
 /* ============ Formulário de visita (com pedido) ============ */
@@ -2141,7 +2573,9 @@ function renderProdutoBusca(){
   }
   resultados.innerHTML = matches.slice(0,10).map(p=>{
     const valor = parseNum(p.valor);
+    const foto = productPhotoSrc(p);
     return '<button type="button" class="btn product-pick" data-add-product="'+esc(p.id)+'">'
+      + (foto ? '<img class="pick-thumb" src="'+esc(foto)+'" alt="">' : '')
       + '<span class="pick-main">'
       + ((p.codigo || productTypeName(p))
           ? '<span class="pick-code">'
@@ -2521,7 +2955,7 @@ function renderTripDetail(tripId){
     if(c.endereco) meta += (meta?"<br>":"")+"🏠 "+esc(c.endereco);
     if(tel){
       meta += (meta?"<br>":"")+"📞 <a href=\"tel:"+esc(tel.replace(/[^0-9+]/g,""))+"\">"+esc(tel)+"</a>";
-      if(digits.length>=10) meta += ' · <a href="https://wa.me/55'+esc(digits)+'">WhatsApp</a>';
+      if(whatsappNumber(tel)) meta += ' · <a href="https://wa.me/'+esc(whatsappNumber(tel))+'">WhatsApp</a>';
     }
     return '<div class="trip-item'+(item.visitado?' done':'')+'">'
       + '<div class="trip-num">'+(item.visitado?'✓':(idx+1))+'</div>'
@@ -4126,6 +4560,7 @@ function renderSettings(){
       ? "Comissão da empresa " + currentCompanyName() + " (%)"
       : "Comissão (%)";
   renderLicenseSettings();
+  renderBackupSettings();
 }
 document.getElementById("settings-form").addEventListener("submit", e=>{
   e.preventDefault();
@@ -4198,10 +4633,11 @@ function visitsCSV(){
   return rows.map(r=>r.map(csvCell).join(";")).join("\r\n");
 }
 function productsCSV(){
-  const rows = [["Empresa representada","Codigo","Nome","Tipo","Valor unitario (R$)"]];
+  const rows = [["Empresa representada","Codigo","Nome","Tipo","Valor unitario (R$)","Foto"]];
   sortedProducts().forEach(p=>{
     rows.push([currentCompanyName(), p.codigo||"", p.nome||"",
-      productTypeName(p) || "Sem tipo", moneyCSV(p.valor)]);
+      productTypeName(p) || "Sem tipo", moneyCSV(p.valor),
+      productPhotoSrc(p) ? "com foto" : "sem foto"]);
   });
   return rows.map(r=>r.map(csvCell).join(";")).join("\r\n");
 }
@@ -4326,6 +4762,9 @@ function exportBackup(tipo){
   const stamp = todayISO().replace(/-/g, "");
   downloadFile("backup-alvo-" + tipo + "-" + stamp + ".json",
     JSON.stringify(buildBackup(tipo), null, 2), "application/json");
+  markBackupExported();
+  renderToday();
+  renderBackupSettings();
 }
 
 function backupInvalido(){ throw new Error("backup-invalido"); }
@@ -4561,7 +5000,7 @@ function preparePartialImport(parsed, tipo){
         const pronto = normalizeProducts([{
           id: cleanId(p.id) || uid(),
           codigo: p.codigo, nome: p.nome, valor: p.valor,
-          tipo: p.tipo, empresaId: destinoDoRegistro(p)
+          tipo: p.tipo, foto: p.foto, empresaId: destinoDoRegistro(p)
         }])[0];
         if(!pronto) backupInvalido();
         return pronto;
