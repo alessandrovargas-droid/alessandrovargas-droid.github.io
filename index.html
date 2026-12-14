@@ -337,10 +337,217 @@
     .company-bar .company-name{font-size:22px;}
   }
 
+  /* ============================================================
+     Layout vibrante (1.19) — opção 3 aprovada pelo Alessandro:
+     gradiente verde→laranja, cartões coloridos, botões grandes,
+     fundo claro quente e menu inferior em duas linhas no celular
+     (Hoje·Clientes·Produtos·Viagem / Despesas·Relatórios·Ajustes).
+     Só visual: nenhuma funcionalidade muda.
+     ============================================================ */
+  :root{
+    --green:#128a4c; --green-dark:#0b4a2c; --green-light:#e2f4e8;
+    --bg:#fff6ec; --card:#ffffff; --text:#2b1d12; --muted:#8a7461;
+    --border:#f0ddc9; --red:#c93a2e; --amber:#b7791f; --amber-bg:#fdf0d7;
+    --orange:#f97316; --orange-dark:#d95d06; --cream:#ffe9d6;
+    --radius:20px;
+    --shadow:0 6px 18px rgba(146,84,20,.10);
+    --grad-header:linear-gradient(100deg,#0a3a25 0%,#0f5132 34%,#8a6414 66%,#f97316 100%);
+    --grad-green:linear-gradient(120deg,#0b4a2c,#12a150);
+    --grad-orange:linear-gradient(120deg,#f97316,#fb923c);
+  }
+  body{background:var(--bg); color:var(--text);}
+  /* Cabeçalho em gradiente com empresa em pílula */
+  header{background:var(--grad-header); padding:14px 18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; box-shadow:0 4px 16px rgba(11,58,37,.25);}
+  header .brand{gap:13px; flex:none;}
+  header .brand svg{width:54px; height:54px; border-radius:15px; box-shadow:0 4px 12px rgba(0,0,0,.25);}
+  header h1{font-size:33px; text-shadow:0 1px 6px rgba(0,0,0,.18);}
+  header h1 .o{color:#ffb37a;}
+  header .tagline{color:#ffe3c4; font-size:10.5px; letter-spacing:1.8px;}
+  .company-bar{margin:0 0 0 auto; background:rgba(6,43,28,.88); border:none; border-radius:999px; padding:7px 7px 7px 20px; gap:12px; max-width:640px; flex:0 1 auto; min-width:0; box-shadow:0 4px 14px rgba(0,0,0,.22);}
+  .company-bar > div{min-width:0;}
+  .company-bar .company-label{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+  .company-bar .company-name{font-size:19px; font-weight:800; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46vw;}
+  .company-bar .btn{flex:none; min-height:42px; padding:9px 16px; border-radius:999px; background:var(--grad-orange); color:#fff; border:none; font-size:15px; font-weight:800; box-shadow:0 3px 10px rgba(249,115,22,.45);}
+  /* Conteúdo: respiro para o menu inferior fixo */
+  .wrap{padding:18px 16px 150px;}
+  .view-head h2{font-size:27px; font-weight:850; letter-spacing:-.3px;}
+  .section-title{font-size:19px; font-weight:850;}
+  /* Botões grandes e chamativos */
+  .btn{min-height:50px; padding:12px 18px; font-size:16.5px; font-weight:750; border-radius:16px; color:var(--green-dark); border:1.5px solid var(--border); box-shadow:0 2px 8px rgba(146,84,20,.07);}
+  .btn.primary{background:var(--grad-orange); color:#fff; border:none; box-shadow:0 6px 16px rgba(249,115,22,.38);}
+  .btn.danger{color:var(--red); border-color:#f3c8c0; background:#fff7f4;}
+  .btn.small{min-height:46px; padding:9px 15px; font-size:15.5px; border-radius:999px;}
+  .btn.whatsapp{background:#dff5e7; color:#0b6b3a; border-color:transparent;}
+  .btn.maps{background:var(--cream); color:#b34d05; border-color:transparent;}
+  .backlink{color:var(--orange-dark); font-size:17px; font-weight:800; padding:6px 0;}
+  /* Busca e campos */
+  .toolbar input[type=search]{border-radius:999px; padding:15px 20px; border:1.5px solid var(--border); box-shadow:var(--shadow); font-size:17px;}
+  .toolbar input[type=search]:focus{border-color:var(--orange); box-shadow:0 0 0 3px rgba(249,115,22,.20);}
+  input[type=text],input[type=tel],input[type=date],input[type=number],input[type=search],textarea,select{border:1.5px solid var(--border); border-radius:16px; padding:14px 16px; background:#fff;}
+  input:focus,textarea:focus,select:focus{border-color:var(--orange); box-shadow:0 0 0 3px rgba(249,115,22,.18);}
+  input[type=file]{border:1.5px dashed #e8c9a8; border-radius:16px; background:#fffaf3;}
+  label{font-weight:750;}
+  .toolbar select{border-radius:999px; font-weight:800; color:var(--green-dark);}
+  /* Cartões */
+  .card,.product-card,.visit,.today-item,.trip-item,.city-card,.period-card,.expense-day,.form-card,.detail-head{border:1px solid #f6e7d8; border-radius:var(--radius); box-shadow:var(--shadow);}
+  .card h2,.product-card h2{font-size:19.5px; font-weight:800;}
+  .card .meta,.product-card .meta,.today-item .meta,.trip-item .meta{color:var(--muted);}
+  .badge{background:var(--green-light); color:#0b6b3a; font-weight:750; padding:5px 12px;}
+  .badge.warn{background:#ffe4d1; color:#b34d05;}
+  .badge.muted{background:#f7ead9; color:var(--muted);}
+  .badge.type,.badge.commission{background:#fff0d9; color:#96600a; border-color:#f3d9ab;}
+  .empty{background:#fff; border:1.5px dashed #e8c9a8; border-radius:var(--radius); padding:40px 20px; color:var(--muted); box-shadow:var(--shadow);}
+  /* Resumo: cartões coloridos */
+  .stats{gap:12px;}
+  .stat{background:#fff; border:1px solid #f6e7d8; border-radius:var(--radius); box-shadow:var(--shadow); padding:16px 10px;}
+  .stat b{color:var(--green-dark); font-size:26px; font-weight:850;}
+  .today-summary{gap:12px;}
+  .today-summary .stat{border:none; color:#fff; text-align:left; padding:18px;}
+  .today-summary .stat:first-child{background:var(--grad-green); box-shadow:0 8px 20px rgba(11,74,44,.30);}
+  .today-summary .stat:last-child{background:var(--grad-orange); box-shadow:0 8px 20px rgba(249,115,22,.35);}
+  .today-summary .stat b{color:#fff; font-size:29px;}
+  .today-summary .stat span{color:rgba(255,255,255,.92); font-size:14.5px; font-weight:650;}
+  .today-group-title{font-size:20px; font-weight:850; color:var(--text); margin:24px 0 12px;}
+  .today-item{padding:16px 18px;}
+  .today-item.overdue{border-color:#f5c6bc; background:#fff4f0;}
+  .today-item h3{font-size:19px; font-weight:800;}
+  .backup-card{border-radius:var(--radius); box-shadow:var(--shadow);}
+  /* Comissão e relatórios */
+  .commission-card{background:linear-gradient(120deg,#0b4a2c,#128a4c 55%,#f97316 130%); border-radius:24px; box-shadow:0 10px 24px rgba(11,74,44,.30); padding:22px;}
+  .commission-card .cc-label{color:#ffe3c4;}
+  .report-switch{background:#f7ead9; border-radius:18px; padding:6px;}
+  .report-switch button{border-radius:14px; color:#8a5a33;}
+  .report-switch button.active{background:var(--grad-orange); color:#fff; box-shadow:0 5px 14px rgba(249,115,22,.38);}
+  .period-card.current,.expense-day.current{border:2px solid var(--orange);}
+  .period-picker{border:1px solid #f6e7d8; border-radius:var(--radius); box-shadow:var(--shadow);}
+  .period-picker label{color:var(--green-dark);}
+  .report-company{color:var(--green-dark);}
+  .progress{background:#f3e2d3;}
+  .progress > div{background:linear-gradient(90deg,#128a4c,#f97316);}
+  /* Viagens, despesas, pedido, produtos */
+  .trip-num{background:var(--grad-orange); box-shadow:0 4px 10px rgba(249,115,22,.40);}
+  .trip-item.done{background:#eefaf1; border-color:#cdeeda;}
+  .trip-item.done .trip-num{background:var(--grad-green);}
+  .check-row,.deal-check{border:1.5px solid var(--border); border-radius:16px;}
+  .check-row.selected,.deal-check.on{border-color:var(--orange); background:#fff4e8; color:var(--text);}
+  .check-row input[type=checkbox],.deal-check input[type=checkbox]{accent-color:var(--orange);}
+  .order-badge{background:var(--grad-green);}
+  .order-box,.deal-box,.expense-km,.km-preview,.saved-note,.backup-note{background:var(--green-light); color:var(--green-dark); border-radius:14px;}
+  .expense-km.none{background:#f7ead9; color:var(--muted);}
+  .expense-day-total{background:#fff6ec; color:var(--green-dark);}
+  .expense-row .exp-value{color:var(--orange-dark);}
+  .product-card .price{color:var(--orange-dark); font-size:19px;}
+  .product-search-box{background:#fff4e8; border:1.5px solid #f3d9ab; border-radius:18px;}
+  .product-search-box label{color:#96600a;}
+  .product-pick{border-radius:16px;}
+  .product-pick .pick-price{color:var(--orange-dark);}
+  .product-thumb,.pick-thumb,.product-photo-preview{border-color:var(--border); border-radius:14px;}
+  .order-item{border:1.5px solid var(--border); border-radius:16px; background:#fffdf9;}
+  .order-item .oi-sub,#pedido-total{color:var(--orange-dark);}
+  .send-order{background:#fffaf3; border:1.5px solid var(--border); border-radius:16px;}
+  .move-btns button{border:1.5px solid var(--border); border-radius:10px; color:var(--orange-dark);}
+  .oi-remove{border-color:#f3c8c0; border-radius:12px;}
+  /* Empresas e ativação */
+  .company-picker-head h2{color:var(--text); font-size:29px; font-weight:850;}
+  .company-main{border:2px solid #f6e7d8; border-radius:22px; box-shadow:var(--shadow); padding:20px;}
+  .company-main.current{border-color:var(--orange); background:#fff4e8;}
+  .company-main .company-choice-name{font-weight:850;}
+  .company-edit{border-radius:22px;}
+  .company-new{min-height:66px; font-size:20px; border-radius:20px;}
+  .company-form-help{border-radius:16px;}
+  /* Botão flutuante e aviso */
+  .fab{background:var(--grad-orange); bottom:calc(128px + env(safe-area-inset-bottom, 0px)); box-shadow:0 10px 24px rgba(249,115,22,.45);}
+  #toast{background:#2b1d12; bottom:calc(140px + env(safe-area-inset-bottom, 0px)); box-shadow:0 8px 22px rgba(43,29,18,.35);}
+  /* ===== Menu inferior fixo (duas linhas no celular) + rodapé ===== */
+  .bottom-dock{position:fixed; left:0; right:0; bottom:0; z-index:40; background:rgba(255,255,255,.98); border-top:1px solid #f3e2d3; box-shadow:0 -8px 26px rgba(146,84,20,.14);}
+  .tabs{display:grid; grid-template-columns:repeat(12,1fr); gap:2px 4px; margin:0 auto; padding:8px 10px 2px; max-width:980px;}
+  .tab{grid-column:span 3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; padding:5px 2px 4px; border:none; border-radius:16px; background:transparent; color:#8a7461; font-family:inherit; font-size:12.5px; font-weight:750; cursor:pointer; white-space:nowrap;}
+  .tab:nth-child(n+5){grid-column:span 4;}
+  .tab .tab-ico{display:flex; align-items:center; justify-content:center; padding:4px 20px; border-radius:999px; line-height:0;}
+  .tab .tab-ico svg{width:25px; height:25px;}
+  .tab.active{color:var(--orange-dark); background:transparent;}
+  .tab.active .tab-ico{background:var(--cream);}
+  .tab:active{transform:scale(.97);}
+  .tab:focus-visible,.btn:focus-visible{outline:3px solid rgba(249,115,22,.55); outline-offset:2px;}
+  .app-footer{position:static; background:transparent; color:var(--muted); box-shadow:none; font-size:11.5px; line-height:1.35; padding:3px 12px calc(7px + env(safe-area-inset-bottom, 0px));}
+  .app-footer b{color:#6d5138;}
+  .app-footer a{color:#0b6b3a;}
+  /* Telas largas (tablet/PC): menu em uma linha só, 7 abas visíveis */
+  @media (min-width:641px){
+    .tabs{grid-template-columns:repeat(7,1fr);}
+    .tab,.tab:nth-child(n+5){grid-column:auto; min-height:60px; font-size:13.5px;}
+    .tab .tab-ico svg{width:27px; height:27px;}
+    .wrap{padding-bottom:160px;}
+  }
+  /* Celular */
+  @media (max-width:640px){
+    header{padding:12px 14px; gap:10px;}
+    header .brand{gap:10px;}
+    header .brand svg{width:46px; height:46px; border-radius:13px;}
+    header h1{font-size:28px;}
+    header .tagline{font-size:8.5px; letter-spacing:1.1px;}
+    .company-bar{padding:6px 6px 6px 16px; gap:9px; flex:1 1 auto;}
+    .company-bar .company-name{font-size:16.5px; max-width:34vw;}
+    .company-bar .btn{min-height:40px; padding:8px 13px; font-size:14px; width:auto;}
+    .wrap{padding:14px 12px 215px;}
+    .view-head h2{font-size:24px;}
+    .today-summary .stat{padding:15px;}
+    .today-summary .stat b{font-size:24px;}
+    .fab{right:16px; bottom:calc(196px + env(safe-area-inset-bottom, 0px)); width:60px; height:60px;}
+    #toast{bottom:calc(208px + env(safe-area-inset-bottom, 0px));}
+    .app-footer{font-size:11px; padding:2px 10px calc(6px + env(safe-area-inset-bottom, 0px));}
+    .company-picker-head h2{font-size:25px;}
+    .commission-card .cc-value{font-size:34px;}
+  }
+  @media (max-width:400px){
+    header .brand svg{width:42px; height:42px;}
+    header h1{font-size:25px;}
+    header .tagline{font-size:7.5px; letter-spacing:.8px;}
+    .company-bar .company-name{font-size:15px; max-width:30vw;}
+    .tab{font-size:12px; min-height:54px;}
+    .tab .tab-ico{padding:4px 15px;}
+    .tab .tab-ico svg{width:23px; height:23px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tab:active,.btn:active{transform:none;}
+  }
+
+  /* Instalar ALVo (1.19, versão navegador/PWA) */
+  .install-card{background:linear-gradient(120deg,#fff4e8,#ffe9d6); border:1.5px solid #f3c48c; border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:16px;}
+  .install-card h3{margin:0 0 6px; font-size:19px; font-weight:850; color:var(--text);}
+  .install-card p{margin:0; font-size:15.5px; line-height:1.55; color:#6d5138;}
+  .install-card .btn{width:100%; min-height:60px; margin-top:14px; font-size:19px; font-weight:850; border-radius:18px;}
+
+  /* Ajustes finos 1.19: pílula da empresa numa linha só no celular */
+  .company-bar{flex-direction:row; align-items:center;}
+  @media (max-width:640px){
+    header{flex-wrap:nowrap;}
+    header .brand{gap:9px;}
+    .company-bar{flex:1 1 0; min-width:0; margin-left:auto;}
+    .company-bar > div{flex:1 1 auto; min-width:0;}
+    .company-bar .company-name{max-width:none;}
+    .company-bar .btn{width:auto; flex:none;}
+    .stats{flex-wrap:nowrap;}
+    .stat{flex:1 1 0; min-width:0; padding:13px 4px;}
+    .stat b{font-size:21px;}
+    .stat span{font-size:12px;}
+    .app-footer .footer-powered a,.app-footer .footer-powered .sep{display:none;}
+  }
+
+  @media (max-width:640px){
+    header .tagline{display:none;}
+    header .brand svg{width:44px; height:44px;}
+    header h1{font-size:27px;}
+    .company-bar{padding-left:16px;}
+    .company-bar .btn{padding:8px 14px; font-size:17px;}
+    .company-bar .swap-txt{display:none;}
+  }
+
   /* iPhone (tela inicial): respiro da barra de status e da area segura */
-  header{padding-top:calc(16px + env(safe-area-inset-top, 0px));}
-  .fab{bottom:calc(82px + env(safe-area-inset-bottom, 0px));}
-  #toast{bottom:calc(158px + env(safe-area-inset-bottom, 0px));}
+  header{padding-top:calc(14px + env(safe-area-inset-top, 0px));}
+  @media (max-width:640px){
+    header{padding-top:calc(12px + env(safe-area-inset-top, 0px));}
+  }
 </style>
 </head>
 <body>
@@ -357,17 +564,8 @@
       <div class="company-label">Empresa atual</div>
       <div class="company-name" id="current-company-name"></div>
     </div>
-    <button type="button" class="btn" id="btn-switch-company">🔄 Trocar empresa</button>
+    <button type="button" class="btn" id="btn-switch-company" title="Trocar empresa" aria-label="Trocar empresa"><span aria-hidden="true">🔄</span><span class="swap-txt"> Trocar</span></button>
   </div>
-  <nav class="tabs" id="main-tabs">
-    <button class="tab active" data-tab="view-today">🏠 Hoje</button>
-    <button class="tab" data-tab="view-list">👥 Clientes</button>
-    <button class="tab" data-tab="view-trips">🧳 Viagens</button>
-    <button class="tab" data-tab="view-products">📦 Produtos</button>
-    <button class="tab" data-tab="view-expenses">💸 Despesas</button>
-    <button class="tab" data-tab="view-report">📊 Relatório</button>
-    <button class="tab" data-tab="view-settings">⚙️ Ajustes</button>
-  </nav>
 </header>
 
 <div class="wrap">
@@ -377,6 +575,7 @@
       <h2>🔑 Ativação do ALVo</h2>
       <p>Para usar o ALVo neste aparelho, cole o <b>código de ativação</b> que você recebeu na compra. É uma única vez: depois de ativado, o app funciona normalmente, sem internet.</p>
     </div>
+    <div class="install-slot" data-install-slot="first"></div>
     <div class="form-card">
       <label for="license-code">Código de ativação</label>
       <textarea id="license-code" rows="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ALVO-XXXXX-XXXXX-..."></textarea>
@@ -399,6 +598,7 @@
       <h2>Para qual empresa você vai vender agora?</h2>
       <p>Escolha uma empresa para entrar no ambiente dela. Clientes, visitas, produtos, viagens e relatórios ficam separados por empresa.</p>
     </div>
+    <div class="install-slot" data-install-slot="first"></div>
     <div id="company-list"></div>
     <button type="button" class="btn primary company-new" id="btn-new-company">＋ Nova empresa</button>
     <div class="form-actions hidden" id="company-back-wrap">
@@ -844,6 +1044,7 @@
     <div class="view-head">
       <h2>⚙️ Ajustes</h2>
     </div>
+    <div class="install-slot" data-install-slot="settings"></div>
     <div class="form-card">
       <h2>👤 Meu cadastro</h2>
       <form id="settings-form">
@@ -887,7 +1088,18 @@
   </section>
 </div>
 
-<footer class="app-footer" id="app-footer">powered by <b>Alessandro Lemos Vargas</b><span class="sep">•</span><a href="mailto:alessandro.vargas@gmail.com">alessandro.vargas@gmail.com</a><span id="footer-license"></span></footer>
+<div class="bottom-dock" id="bottom-dock">
+  <nav class="tabs" id="main-tabs" aria-label="Menu principal">
+    <button type="button" class="tab active" data-tab="view-today"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/></svg></span><span class="tab-label">Hoje</span></button>
+    <button type="button" class="tab" data-tab="view-list"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></svg></span><span class="tab-label">Clientes</span></button>
+    <button type="button" class="tab" data-tab="view-products"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 20 7.8v8.4L12 20.5 4 16.2V7.8Z"/><path d="M4 7.8 12 12l8-4.2"/><path d="M12 12v8.5"/></svg></span><span class="tab-label">Produtos</span></button>
+    <button type="button" class="tab" data-tab="view-trips"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="18.5" r="2.3"/><circle cx="18.5" cy="5.5" r="2.3"/><path d="M7.8 18.5H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h6.2" stroke-dasharray="0.1 4.2"/></svg></span><span class="tab-label">Viagem</span></button>
+    <button type="button" class="tab" data-tab="view-expenses"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15.2" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="tab-label">Despesas</span></button>
+    <button type="button" class="tab" data-tab="view-report"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20.5h15"/><path d="M7.5 20v-6"/><path d="M12 20V7"/><path d="M16.5 20v-9.5"/></svg></span><span class="tab-label">Relatórios</span></button>
+    <button type="button" class="tab" data-tab="view-settings"><span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></svg></span><span class="tab-label">Ajustes</span></button>
+  </nav>
+  <footer class="app-footer" id="app-footer"><span class="footer-powered">powered by <b>Alessandro Lemos Vargas</b><span class="sep">•</span><a href="mailto:alessandro.vargas@gmail.com">alessandro.vargas@gmail.com</a></span><span id="footer-license"></span></footer>
+</div>
 
 <button class="fab" id="fab" title="Novo cliente">＋</button>
 <div id="toast"></div>
@@ -896,7 +1108,7 @@
 "use strict";
 /* ============ Dados (tudo local, offline) ============ */
 const KEY = "cv_data_v1";
-const APP_VERSION = "1.18";
+const APP_VERSION = "1.19";
 let data = load();
 let currentCompanyId = null;
 let companyFormMode = "create"; /* create | edit | migrate | first */
@@ -1773,7 +1985,7 @@ function renderToday(){
     + grupos.proximos7.length + grupos.semVisita30.length;
   if(!companyClients().length){
     html += '<div class="empty">Nenhum cliente cadastrado ainda para <b>'
-      + esc(currentCompanyName()) + '</b>.<br>Toque na aba <b>👥 Clientes</b> e no botão <b>＋</b> para cadastrar o primeiro.</div>';
+      + esc(currentCompanyName()) + '</b>.<br>Toque na aba <b>Clientes</b> e no botão <b>＋</b> para cadastrar o primeiro.</div>';
   } else if(!total){
     html += '<div class="empty">✅ Tudo em dia por aqui!<br>Nenhuma visita atrasada, marcada para hoje ou para os próximos 7 dias, e nenhum cliente sem visita há 30 dias ou mais.</div>';
   } else {
@@ -2542,7 +2754,7 @@ function renderProdutoBusca(){
   if(!produtos.length){
     campo.classList.add("hidden");
     resultados.innerHTML = "";
-    dica.textContent = "💡 Cadastre produtos na aba 📦 Produtos para preencher o pedido mais rápido nas próximas visitas.";
+    dica.textContent = "💡 Cadastre produtos na aba Produtos para preencher o pedido mais rápido nas próximas visitas.";
     return;
   }
   campo.classList.remove("hidden");
@@ -3074,7 +3286,7 @@ function renderCommissionCard(){
   }
   detail = "<b>Empresa:</b> " + esc(currentCompanyName()) + "<br>" + detail;
   if(nome) detail += "<br>Cadastro: " + esc(nome) + " · comissão de " + fmtPercent(pct)
-    + " (para mudar, aba ⚙️ Ajustes).";
+    + " (para mudar, aba Ajustes).";
   box.innerHTML = '<div class="commission-card">'
     + '<p class="cc-label">💰 COMISSÃO DE ' + esc(monthLabel(curMonth).toUpperCase()) + '</p>'
     + '<div class="cc-value">' + fmtMoney(comissao) + '</div>'
@@ -3281,7 +3493,7 @@ function renderProductReport(){
   const rows = productReportRows(allRows);
   if(!allRows.length){
     box.innerHTML = '<div class="empty">Nenhum produto cadastrado ainda nesta empresa.<br>'
-      + 'Cadastre produtos na aba 📦 Produtos e lance os pedidos nas visitas: '
+      + 'Cadastre produtos na aba Produtos e lance os pedidos nas visitas: '
       + 'o relatório de produtos aparece aqui.</div>';
     return;
   }
@@ -4587,7 +4799,7 @@ document.getElementById("settings-form").addEventListener("submit", e=>{
   renderSettings();
   note.textContent = "✅ Cadastro salvo! Na empresa " + empresa.nome
     + ", sua comissão é de " + fmtPercent(pct)
-    + " sobre as vendas fechadas. Veja o valor do mês na aba 📊 Relatório.";
+    + " sobre as vendas fechadas. Veja o valor do mês na aba Relatórios.";
   note.classList.remove("hidden");
   toast("Cadastro salvo.");
 });
@@ -5422,6 +5634,83 @@ document.getElementById("btn-license-remove").addEventListener("click", ()=>{
   toast("Licença removida deste aparelho.");
   showActivation("Licença removida. Cole um código válido para usar o ALVo neste aparelho. Seus dados continuam guardados.");
 });
+
+
+/* ============ Instalar ALVo (1.19, versão navegador/PWA) ============
+   Chrome/Edge (Windows e Android): captura o beforeinstallprompt e
+   mostra o botão "📲 Instalar ALVo", que abre a instalação nativa
+   com um toque. Safari/iPhone não tem esse prompt: mostra a
+   instrução manual (Compartilhar → Adicionar à Tela de Início).
+   Nos apps nativos (Android/Windows, ponte window.Android) e com o
+   app já instalado (standalone), nada aparece. */
+let installPromptEvent = null;
+let installDone = false;
+function installIsNative(){
+  return !!(window.Android && window.Android.saveFile)
+    || !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+}
+function installIsStandalone(){
+  try {
+    return window.matchMedia("(display-mode: standalone)").matches
+      || window.navigator.standalone === true;
+  } catch(e){ return false; }
+}
+function installIsIOS(){
+  const ua = navigator.userAgent || "";
+  return /iPhone|iPad|iPod/.test(ua)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+function installCardHtml(slot){
+  if(installIsNative() || installDone || installIsStandalone()) return "";
+  if(installPromptEvent){
+    return '<div class="install-card"><h3>📲 Instale o ALVo neste aparelho</h3>'
+      + '<p>Toque no botão para instalar: o ALVo ganha ícone próprio, abre como aplicativo e funciona sem internet.</p>'
+      + '<button type="button" class="btn primary" data-install-btn="1">📲 Instalar ALVo</button></div>';
+  }
+  if(installIsIOS()){
+    return '<div class="install-card"><h3>📲 Instale o ALVo na tela inicial</h3>'
+      + '<p>No iPhone é assim: toque em <b>Compartilhar</b> (o quadradinho com a seta para cima) e depois em <b>“Adicionar à Tela de Início”</b>. '
+      + 'Depois, abra o ALVo sempre pelo ícone novo — é nele que ficam os seus dados.</p></div>';
+  }
+  if(slot === "settings"){
+    return '<div class="install-card"><h3>📲 Instalar o ALVo</h3>'
+      + '<p>Para instalar como aplicativo, abra o menu do navegador (⋮) e toque em <b>“Instalar aplicativo”</b> ou <b>“Adicionar à tela inicial”</b>. '
+      + 'Se o navegador liberar a instalação direta, o botão aparece aqui.</p></div>';
+  }
+  return "";
+}
+function renderInstallCards(){
+  document.querySelectorAll("[data-install-slot]").forEach(el=>{
+    el.innerHTML = installCardHtml(el.getAttribute("data-install-slot"));
+  });
+  document.querySelectorAll("[data-install-btn]").forEach(b=>
+    b.addEventListener("click", installApp));
+}
+async function installApp(){
+  if(!installPromptEvent) return;
+  const ev = installPromptEvent;
+  installPromptEvent = null;
+  try {
+    ev.prompt();
+    const choice = await ev.userChoice;
+    if(choice && choice.outcome === "accepted"){
+      installDone = true;
+      toast("✅ Instalando o ALVo… depois é só abrir pelo ícone.");
+    }
+  } catch(e){ /* usuário fechou ou navegador recusou: sem travar nada */ }
+  renderInstallCards();
+}
+window.addEventListener("beforeinstallprompt", e=>{
+  e.preventDefault();
+  installPromptEvent = e;
+  renderInstallCards();
+});
+window.addEventListener("appinstalled", ()=>{
+  installDone = true;
+  installPromptEvent = null;
+  renderInstallCards();
+});
+renderInstallCards();
 
 /* ============ Início ============ */
 (function bootLicense(){
