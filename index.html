@@ -512,6 +512,19 @@
     .tab:active,.btn:active{transform:none;}
   }
 
+  /* 1.20: teste grátis, importar de planilha e catálogo */
+  .trial-card{background:linear-gradient(120deg,#e7f7ee,#fff1e2); border:1.5px solid #bfe3cd; border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:16px;}
+  .trial-card h3{margin:0 0 6px; font-size:20px; font-weight:850; color:var(--green-dark);}
+  .trial-card p{margin:0; font-size:15.5px; line-height:1.55; color:#5d4a36;}
+  .trial-card .btn{width:100%; min-height:60px; margin-top:14px; font-size:19px; font-weight:850; border-radius:18px;}
+  .trial-banner{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:linear-gradient(120deg,#fff4e8,#ffe9d6); border:1.5px solid #f3c48c; color:#6d4a16; border-radius:var(--radius); padding:12px 14px; margin-bottom:14px; font-size:15px; line-height:1.45; box-shadow:var(--shadow);}
+  .trial-banner .btn{margin-left:auto; min-height:44px;}
+  .sheet-result{margin-top:12px; background:#eef6f1; color:var(--green-dark); border:1px solid #cfe3d6; border-radius:14px; padding:12px 14px; font-weight:600; font-size:15.5px; line-height:1.55; overflow-wrap:anywhere;}
+  .sheet-result ul{margin:8px 0 0; padding-left:20px; font-weight:500;}
+  .catalog-row{align-items:center;}
+  .catalog-check{display:inline-flex; align-items:center; gap:8px; font-weight:750; color:var(--green-dark); background:#fff; border:1.5px solid var(--border); border-radius:999px; padding:10px 14px; min-height:46px; cursor:pointer;}
+  .catalog-check input{width:20px; height:20px; accent-color:var(--orange); margin:0;}
+
   /* Instalar ALVo (1.19, versão navegador/PWA) */
   .install-card{background:linear-gradient(120deg,#fff4e8,#ffe9d6); border:1.5px solid #f3c48c; border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:16px;}
   .install-card h3{margin:0 0 6px; font-size:19px; font-weight:850; color:var(--text);}
@@ -573,9 +586,14 @@
   <section id="view-activation" class="hidden">
     <div class="company-picker-head">
       <h2>🔑 Ativação do ALVo</h2>
-      <p>Para usar o ALVo neste aparelho, cole o <b>código de ativação</b> que você recebeu na compra. É uma única vez: depois de ativado, o app funciona normalmente, sem internet.</p>
+      <p>Para usar o ALVo neste aparelho, cole o <b>código de ativação</b> que você recebeu na compra — ou teste grátis por 7 dias, sem código. Depois de ativado, o app funciona normalmente, sem internet.</p>
     </div>
     <div class="install-slot" data-install-slot="first"></div>
+    <div class="trial-card hidden" id="trial-card">
+      <h3>🎁 Teste grátis por 7 dias</h3>
+      <p>Use o <b>ALVo completo por 7 dias</b>, sem código e sem compromisso. O teste vale <b>uma vez neste aparelho</b> e começa quando você tocar no botão. Depois, é só ativar sua licença — <b>seus dados continuam guardados</b>.</p>
+      <button type="button" class="btn primary" id="btn-trial-start">🎁 Testar grátis por 7 dias</button>
+    </div>
     <div class="form-card">
       <label for="license-code">Código de ativação</label>
       <textarea id="license-code" rows="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ALVO-XXXXX-XXXXX-..."></textarea>
@@ -652,6 +670,7 @@
     <div class="menu-row">
       <button class="btn small" id="btn-csv-clients">⬇ CSV clientes</button>
       <button class="btn small" id="btn-csv-visits">⬇ CSV visitas</button>
+      <button class="btn small" id="btn-import-clients-sheet-2">📥 Importar de planilha</button>
     </div>
     <div id="client-list" style="margin-top:16px;"></div>
   </section>
@@ -671,6 +690,8 @@
         <input type="text" id="f-contato" placeholder="Ex.: João Silva">
         <label for="f-telefone">Telefone / WhatsApp</label>
         <input type="tel" id="f-telefone" placeholder="Ex.: (54) 99999-9999">
+        <label for="f-email">E-mail (opcional)</label>
+        <input type="email" id="f-email" autocomplete="off" placeholder="Ex.: contato@empresa.com.br">
         <label for="f-endereco">Endereço</label>
         <input type="text" id="f-endereco" placeholder="Rua e número">
         <label for="f-bairro">Bairro (opcional)</label>
@@ -817,9 +838,14 @@
         <option value="all">Todos os tipos</option>
       </select>
     </div>
-    <div class="menu-row" style="margin:0 0 16px;">
+    <div class="menu-row" style="margin:0 0 10px;">
       <button class="btn small" id="btn-csv-products">⬇ Exportar CSV</button>
+      <button class="btn small" id="btn-import-products-sheet-2">📥 Importar de planilha</button>
       <span class="hint" id="product-count" style="align-self:center; margin:0;"></span>
+    </div>
+    <div class="menu-row catalog-row" style="margin:0 0 16px;">
+      <button class="btn primary" id="btn-catalog-pdf">📖 Gerar catálogo em PDF</button>
+      <label class="catalog-check" for="catalog-include-prices"><input type="checkbox" id="catalog-include-prices" checked> Incluir preços</label>
     </div>
     <div id="product-list"></div>
   </section>
@@ -1071,6 +1097,19 @@
         <button type="button" class="btn" id="btn-license-change">🔑 Trocar licença</button>
         <button type="button" class="btn" id="btn-license-remove">Remover licença deste aparelho</button>
       </div>
+      <div class="section-title">📥 Importar de planilha</div>
+      <p class="hint">Traga <b>clientes</b> ou <b>produtos</b> de uma planilha <b>CSV</b> (ou <b>XLSX</b> simples do Excel) para a <b>empresa atual</b>. Pode ser com ou sem cabeçalho, separador <b>;</b> ou <b>,</b> — o ALVo reconhece as colunas pelo nome (nome, CNPJ/CPF, telefone, e-mail, endereço, cidade, bairro, CEP, observações; ou código, nome, tipo, valor). Quem já existe <b>não duplica</b> (atualiza só os campos preenchidos) e <b>nada é apagado</b>. Sem saber o formato? Baixe o modelo, preencha no Excel e importe de volta.</p>
+      <div class="menu-row">
+        <button type="button" class="btn primary" id="btn-import-clients-sheet">📥 Importar clientes da planilha</button>
+        <button type="button" class="btn primary" id="btn-import-products-sheet">📥 Importar produtos da planilha</button>
+      </div>
+      <div class="menu-row">
+        <button type="button" class="btn" id="btn-template-clients">⬇ Modelo de clientes (CSV)</button>
+        <button type="button" class="btn" id="btn-template-products">⬇ Modelo de produtos (CSV)</button>
+      </div>
+      <input type="file" id="file-sheet-clients" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" class="hidden">
+      <input type="file" id="file-sheet-products" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain" class="hidden">
+      <div id="sheet-import-result" class="sheet-result hidden"></div>
       <div class="section-title">💾 Backup</div>
       <div id="backup-reminder-settings"></div>
       <p class="hint">Os arquivos de backup são salvos na pasta <b>Downloads</b>. Você pode fazer o backup de tudo junto ou separado. O de <b>clientes</b> leva <b>só o cadastro</b> (nome, contato, endereço...), <b>sem as visitas</b> — bom para um vendedor novo começar do zero já com os clientes e produtos. As visitas, pedidos e fechamentos ficam <b>só no backup total</b>. Guarde os arquivos em outro lugar também (e-mail, Drive etc.).</p>
@@ -1108,7 +1147,7 @@
 "use strict";
 /* ============ Dados (tudo local, offline) ============ */
 const KEY = "cv_data_v1";
-const APP_VERSION = "1.19";
+const APP_VERSION = "1.20";
 let data = load();
 let currentCompanyId = null;
 let companyFormMode = "create"; /* create | edit | migrate | first */
@@ -1576,6 +1615,12 @@ function updateCompanyHeader(viewId){
   document.getElementById("main-tabs").classList.toggle("hidden", choosing || !empresa);
 }
 function show(viewId){
+  /* Teste vencido com o app aberto: volta para a ativação (sem
+     perder dados) na próxima navegação. */
+  if(viewId !== "view-activation" && appStarted && !hasAccess()){
+    showActivation(trialExpiredMessage());
+    return;
+  }
   VIEWS.forEach(id=>{
     document.getElementById(id).classList.toggle("hidden", id!==viewId);
   });
@@ -1589,7 +1634,7 @@ function show(viewId){
 }
 document.querySelectorAll(".tab").forEach(t=>{
   t.addEventListener("click", ()=>{
-    if(!licenseInfo){ showActivation(); return; }
+    if(!hasAccess()){ showActivation(trialExpiredMessage()); return; }
     if(!currentCompany()){ openCompanyPicker(); return; }
     const v = t.getAttribute("data-tab");
     if(v === "view-today") renderToday();
@@ -1974,7 +2019,7 @@ function renderToday(){
   const today = todayISO();
   const grupos = classifyToday(companyClients(), today);
   const mes = monthSales(today.slice(0,7));
-  let html = backupReminderHtml();
+  let html = trialBannerHtml() + backupReminderHtml();
   html += '<div class="today-summary">'
     + '<div class="stat"><b class="money">' + fmtMoney(mes.vendas) + '</b>'
     + '<span>vendas fechadas do mês</span></div>'
@@ -2003,6 +2048,7 @@ function renderToday(){
     });
   }
   box.innerHTML = html;
+  attachTrialButtons(box);
   attachBackupButtons(box);
   box.querySelectorAll("[data-today-client]").forEach(el=>{
     el.addEventListener("click", e=>{
@@ -2124,7 +2170,7 @@ function renderList(){
     .filter(c=>{
       if(!q) return true;
       const cepDigitos = String(c.cep||"").replace(/\D/g,"");
-      return normCity([c.empresa,c.contato,c.cidade,c.bairro,c.cep,cepDigitos,c.cnpjCpf]
+      return normCity([c.empresa,c.contato,c.email,c.cidade,c.bairro,c.cep,cepDigitos,c.cnpjCpf]
         .join(" ")).includes(normCity(q));
     })
     .sort((a,b)=> (a.empresa||"").localeCompare(b.empresa||"", "pt-BR"));
@@ -2184,6 +2230,7 @@ function openDetail(id){
   let meta = "";
   if(c.cnpjCpf) meta += "🪪 CNPJ/CPF: "+esc(c.cnpjCpf)+"<br>";
   if(c.contato) meta += "👤 Contato: "+esc(c.contato)+"<br>";
+  if(c.email) meta += "✉️ E-mail: <a href=\"mailto:"+esc(c.email)+"\">"+esc(c.email)+"</a><br>";
   if(tel){
     meta += "📞 Telefone: <a href=\"tel:"+esc(tel.replace(/[^0-9+]/g,""))+"\">"+esc(tel)+"</a>";
     if(whatsappNumber(tel)) meta += ' · <a href="https://wa.me/'+esc(whatsappNumber(tel))+'">WhatsApp</a>';
@@ -2286,6 +2333,7 @@ function openClientForm(id){
     document.getElementById("f-documento").value = c.cnpjCpf||"";
     document.getElementById("f-contato").value = c.contato||"";
     document.getElementById("f-telefone").value = c.telefone||"";
+    document.getElementById("f-email").value = c.email||"";
     document.getElementById("f-endereco").value = c.endereco||"";
     document.getElementById("f-bairro").value = c.bairro||"";
     document.getElementById("f-cidade").value = c.cidade||"";
@@ -2313,6 +2361,7 @@ document.getElementById("client-form").addEventListener("submit", e=>{
     cnpjCpf: document.getElementById("f-documento").value.trim(),
     contato: document.getElementById("f-contato").value.trim(),
     telefone: document.getElementById("f-telefone").value.trim(),
+    email: document.getElementById("f-email").value.trim(),
     endereco: document.getElementById("f-endereco").value.trim(),
     bairro: document.getElementById("f-bairro").value.trim(),
     cidade: document.getElementById("f-cidade").value.trim(),
@@ -4002,7 +4051,7 @@ function pdfBrand(ops, title, compact){
 function pdfFooter(ops, page, total, generatedAt){
   pdfLine(ops, PDF_MARGIN, 50, PDF_W - PDF_MARGIN, 50, "#D7E2DA", 0.7);
   pdfText(ops, "powered by Alessandro Lemos Vargas • alessandro.vargas@gmail.com"
-      + (licenseInfo ? " • Licenciado para " + licenseInfo.nome : ""),
+      + licenseFooterSuffix(),
     PDF_W / 2, 38, 8, false, "#6B7670", "center", PDF_W - PDF_MARGIN * 2);
   pdfText(ops, "ALVo - Gestão de vendas externas", PDF_MARGIN, 26, 8, false, "#6B7670");
   pdfText(ops, "Gerado em " + generatedAt, PDF_W / 2, 26, 8, false, "#6B7670", "center");
@@ -4154,22 +4203,43 @@ function concatBytes(chunks){
   chunks.forEach(c=>{ out.set(c, offset); offset += c.length; });
   return out;
 }
-function buildPdfDocument(streams, title){
-  const pageIds = streams.map((_, i)=> 5 + i * 2);
-  const infoId = 5 + streams.length * 2;
+function buildPdfDocument(streams, title, images){
+  /* images (opcional, catálogo): [{bytes, width, height}] JPEG;
+     cada stream pode ser texto ou {text, imageIndexes:[...]}.
+     Sem imagens, a numeração de objetos é a mesma de sempre. */
+  images = images || [];
+  const imageIds = images.map((_, i)=> 5 + i);
+  const firstPageId = 5 + images.length;
+  const pageIds = streams.map((_, i)=> firstPageId + i * 2);
+  const infoId = firstPageId + streams.length * 2;
   const objects = [];
   objects[1] = pdfEncodeBytes("<< /Type /Catalog /Pages 2 0 R >>");
   objects[2] = pdfEncodeBytes("<< /Type /Pages /Kids ["
     + pageIds.map(id=> id + " 0 R").join(" ") + "] /Count " + streams.length + " >>");
   objects[3] = pdfEncodeBytes("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
   objects[4] = pdfEncodeBytes("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  images.forEach((img, i)=>{
+    objects[imageIds[i]] = concatBytes([
+      pdfEncodeBytes("<< /Type /XObject /Subtype /Image /Width " + img.width
+        + " /Height " + img.height
+        + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "
+        + img.bytes.length + " >>\nstream\n"),
+      img.bytes,
+      pdfEncodeBytes("\nendstream")
+    ]);
+  });
   streams.forEach((stream, i)=>{
     const pageId = pageIds[i], contentId = pageId + 1;
-    const streamBytes = pdfEncodeBytes(stream);
+    const isObj = stream && typeof stream === "object";
+    const streamBytes = pdfEncodeBytes(isObj ? stream.text : stream);
+    const xobjects = isObj && stream.imageIndexes && stream.imageIndexes.length
+      ? " /XObject << " + stream.imageIndexes.map(idx=>
+          "/Im" + idx + " " + imageIds[idx] + " 0 R").join(" ") + " >>"
+      : "";
     objects[pageId] = pdfEncodeBytes("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "
       + pdfNum(PDF_W) + " " + pdfNum(PDF_H)
-      + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "
-      + contentId + " 0 R >>");
+      + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>" + xobjects
+      + " >> /Contents " + contentId + " 0 R >>");
     objects[contentId] = concatBytes([
       pdfEncodeBytes("<< /Length " + streamBytes.length + " >>\nstream\n"),
       streamBytes,
@@ -4403,6 +4473,306 @@ function salesReportPDF(){
     emptyText: "Nenhuma venda de produtos no período"
   });
 }
+
+
+/* ============ Catálogo de produtos em PDF (1.20) ============
+   A4 com a identidade vibrante: empresa em destaque, produtos
+   agrupados por tipo (sem tipo por último), foto quando houver,
+   código/tipo/valor. Preços podem ficar de fora (caixinha na aba
+   Produtos). A foto (JPEG) entra direto no PDF; PNG/WebP são
+   convertidos para JPEG no aparelho antes de gerar. */
+function pdfWrapLines(text, maxWidth, size, bold, maxLines){
+  const words = String(text == null ? "" : text).trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+  words.forEach(word=>{
+    const candidate = line ? line + " " + word : word;
+    if(pdfTextWidth(candidate, size, bold, 0) <= maxWidth || !line){
+      line = candidate;
+    } else {
+      lines.push(line);
+      line = word;
+    }
+  });
+  if(line) lines.push(line);
+  if(!lines.length) return [""];
+  if(lines.length > maxLines){
+    const kept = lines.slice(0, maxLines);
+    kept[maxLines - 1] = pdfFit(kept[maxLines - 1] + " " + lines.slice(maxLines).join(" "),
+      maxWidth, size, bold);
+    return kept;
+  }
+  return lines.map(l=> pdfFit(l, maxWidth, size, bold));
+}
+function jpegSize(bytes){
+  if(!bytes || bytes.length < 4 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) return null;
+  let i = 2;
+  while(i + 9 < bytes.length){
+    if(bytes[i] !== 0xFF){ i++; continue; }
+    const marker = bytes[i + 1];
+    if(marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC){
+      const height = (bytes[i + 5] << 8) | bytes[i + 6];
+      const width = (bytes[i + 7] << 8) | bytes[i + 8];
+      return width && height ? { width: width, height: height } : null;
+    }
+    const len = (bytes[i + 2] << 8) | bytes[i + 3];
+    if(len < 2) return null;
+    i += 2 + len;
+  }
+  return null;
+}
+function dataUriToBytes(dataUri){
+  const comma = String(dataUri || "").indexOf(",");
+  if(comma < 0) return null;
+  try {
+    const binary = atob(String(dataUri).slice(comma + 1));
+    const bytes = new Uint8Array(binary.length);
+    for(let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  } catch(e){ return null; }
+}
+function catalogJpegFromDataUri(dataUri){
+  const bytes = dataUriToBytes(dataUri);
+  if(!bytes) return null;
+  const size = jpegSize(bytes);
+  return size ? { bytes: bytes, width: size.width, height: size.height } : null;
+}
+function convertPhotoToJpeg(dataUri){
+  return new Promise(resolve=>{
+    const img = new Image();
+    img.onload = ()=>{
+      try {
+        const size = photoTargetSize(img.naturalWidth, img.naturalHeight, 600);
+        const canvas = document.createElement("canvas");
+        canvas.width = size.width;
+        canvas.height = size.height;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size.width, size.height);
+        ctx.drawImage(img, 0, 0, size.width, size.height);
+        resolve(catalogJpegFromDataUri(canvas.toDataURL("image/jpeg", 0.82)));
+      } catch(e){ resolve(null); }
+    };
+    img.onerror = ()=> resolve(null);
+    img.src = dataUri;
+  });
+}
+async function prepareCatalogImages(products){
+  const images = [];
+  const byProductId = {};
+  for(const p of products){
+    const foto = productPhotoSrc(p);
+    if(!foto) continue;
+    let jpeg = catalogJpegFromDataUri(foto);
+    if(!jpeg) jpeg = await convertPhotoToJpeg(foto);
+    if(jpeg){
+      byProductId[p.id] = images.length;
+      images.push(jpeg);
+    }
+  }
+  return { images: images, byProductId: byProductId };
+}
+function catalogGroups(products){
+  const byKey = {};
+  const groups = [];
+  (products || []).forEach(p=>{
+    const tipo = productTypeName(p);
+    const key = typeKey(tipo) || "__sem_tipo__";
+    if(!byKey[key]){
+      byKey[key] = { tipo: tipo, items: [] };
+      groups.push(byKey[key]);
+    }
+    byKey[key].items.push(p);
+  });
+  groups.forEach(g=> g.items.sort((a,b)=>
+    compareProductCode(a.codigo, b.codigo)
+    || (a.nome || "").localeCompare(b.nome || "", "pt-BR")));
+  groups.sort((a,b)=>{
+    if(!a.tipo && b.tipo) return 1;  /* sem tipo por último */
+    if(a.tipo && !b.tipo) return -1;
+    return a.tipo.localeCompare(b.tipo, "pt-BR");
+  });
+  return groups;
+}
+function catalogGradientBand(ops, y, h){
+  /* Faixa verde→laranja em segmentos (identidade vibrante). */
+  const stops = [[10,58,37],[15,81,50],[138,100,20],[249,115,22]];
+  const segments = 24, segW = PDF_W / segments;
+  for(let i = 0; i < segments; i++){
+    const t = i / (segments - 1) * (stops.length - 1);
+    const a = stops[Math.floor(t)], b = stops[Math.min(stops.length - 1, Math.floor(t) + 1)];
+    const f = t - Math.floor(t);
+    const rgb = a.map((v, k)=> Math.round(v + (b[k] - v) * f));
+    const hex = "#" + rgb.map(v=> v.toString(16).padStart(2, "0")).join("");
+    pdfRect(ops, i * segW, y, segW + 1, h, hex);
+  }
+}
+function catalogCard(ops, imageIndexes, p, imageIndex, x, yTop, w, includePrices, images){
+  const h = 114;
+  const y = yTop - h;
+  pdfRect(ops, x, y, w, h, "#FFFFFF", "#F0DDC9");
+  pdfRect(ops, x, yTop - 5, w, 5, PDF_ORANGE);
+  const photoX = x + 10, photoY = y + 10, photoSize = 94;
+  pdfRect(ops, photoX, photoY, photoSize, photoSize, "#FFF4E8", "#F3E2D3");
+  if(imageIndex != null && images[imageIndex]){
+    const img = images[imageIndex];
+    const scale = Math.min(photoSize / img.width, photoSize / img.height);
+    const iw = img.width * scale, ih = img.height * scale;
+    const ix = photoX + (photoSize - iw) / 2, iy = photoY + (photoSize - ih) / 2;
+    ops.push("q " + pdfNum(iw) + " 0 0 " + pdfNum(ih) + " "
+      + pdfNum(ix) + " " + pdfNum(iy) + " cm /Im" + imageIndex + " Do Q");
+    imageIndexes.push(imageIndex);
+  } else {
+    pdfTarget(ops, photoX + photoSize / 2, photoY + photoSize / 2 + 8, 24);
+    pdfText(ops, "sem foto", photoX + photoSize / 2, photoY + 12, 8, false,
+      "#B08A5F", "center");
+  }
+  const textX = x + 114, textW = w - 126;
+  let ty = yTop - 24;
+  pdfWrapLines(p.nome || "", textW, 11.5, true, 3).forEach(line=>{
+    pdfText(ops, line, textX, ty, 11.5, true, "#2B1D12", "left", textW);
+    ty -= 14;
+  });
+  ty -= 2;
+  if(p.codigo){
+    pdfText(ops, "Cód. " + p.codigo, textX, ty, 9, true, "#0B6B3A", "left", textW);
+    ty -= 12;
+  }
+  pdfText(ops, productTypeName(p) || "Sem tipo", textX, ty, 9, false,
+    "#8A7461", "left", textW);
+  if(includePrices){
+    const valor = parseNum(p.valor);
+    if(valor > 0)
+      pdfText(ops, fmtMoney(valor), textX, y + 14, 14, true, "#D95D06", "left", textW);
+    else
+      pdfText(ops, "Preço sob consulta", textX, y + 14, 9.5, false, "#8A7461", "left", textW);
+  }
+}
+function catalogPDF(products, opts){
+  opts = opts || {};
+  const includePrices = opts.includePrices !== false;
+  const images = opts.images || [];
+  const byProductId = opts.byProductId || {};
+  const groups = catalogGroups(products);
+  const tableW = PDF_W - PDF_MARGIN * 2;
+  const cardW = (tableW - 11) / 2;
+  const groupH = 38, rowH = 124, bottom = 64;
+  /* Paginação: elementos (cabeçalho de grupo ou linha de 2 cards) */
+  const pages = [];
+  let page = [], cursor = 0;
+  function newPage(first){
+    page = [];
+    pages.push(page);
+    cursor = first ? 644 : 734;
+  }
+  newPage(true);
+  if(!products.length){
+    page.push({ kind: "empty", yTop: cursor });
+  }
+  groups.forEach(group=>{
+    const rows = [];
+    for(let i = 0; i < group.items.length; i += 2)
+      rows.push(group.items.slice(i, i + 2));
+    rows.forEach((row, rowIndex)=>{
+      const needed = (rowIndex === 0 ? groupH : 0) + rowH;
+      if(cursor - needed < bottom && page.length) newPage(false);
+      if(rowIndex === 0){
+        page.push({ kind: "group", group: group, yTop: cursor });
+        cursor -= groupH;
+      }
+      page.push({ kind: "row", items: row, yTop: cursor });
+      cursor -= rowH;
+    });
+  });
+  const generatedAt = opts.generatedAt || reportGeneratedAt();
+  const streams = pages.map((elements, pageIndex)=>{
+    const ops = [];
+    const imageIndexes = [];
+    if(pageIndex === 0){
+      catalogGradientBand(ops, PDF_H - 118, 118);
+      pdfTarget(ops, 74, PDF_H - 59, 39);
+      const w = pdfText(ops, "ALV", 130, PDF_H - 53, 34, true, "#FFFFFF");
+      pdfText(ops, "o", 130 + w, PDF_H - 53, 34, true, "#FFB37A");
+      pdfText(ops, "GESTÃO DE VENDAS EXTERNAS", 132, PDF_H - 77, 8, true,
+        "#FFE3C4", "left", 300, 1.2);
+      pdfText(ops, "Catálogo de produtos", PDF_W - PDF_MARGIN, PDF_H - 58,
+        15, true, "#FFFFFF", "right", 260);
+      pdfText(ops, "Catálogo de produtos", PDF_MARGIN, 700, 21, true,
+        "#173D29", "left", tableW);
+      if(opts.companyName){
+        pdfRect(ops, PDF_MARGIN, 658, 4, 28, PDF_ORANGE);
+        pdfText(ops, opts.companyName, PDF_MARGIN + 13, 666, 21, true,
+          PDF_GREEN, "left", tableW - 13);
+      }
+      const sub = [];
+      if(opts.representative) sub.push("Representante: " + opts.representative);
+      sub.push(products.length + (products.length === 1 ? " produto" : " produtos"));
+      sub.push(includePrices ? "com preços" : "sem preços");
+      pdfText(ops, sub.join(" • "), PDF_MARGIN + 13, 650, 9.5, false,
+        "#5D7165", "left", tableW - 13);
+    } else {
+      pdfBrand(ops, "Catálogo de produtos", true);
+      if(opts.companyName){
+        const w = pdfText(ops, opts.companyName, PDF_MARGIN, 756, 14, true,
+          PDF_GREEN, "left", 380);
+        pdfText(ops, "— catálogo (continuação)", PDF_MARGIN + w + 8, 756,
+          10, false, "#5D7165");
+      }
+    }
+    elements.forEach(el=>{
+      if(el.kind === "empty"){
+        pdfRect(ops, PDF_MARGIN, el.yTop - 92, tableW, 92, "#FFF7EE", "#F0DDC9");
+        pdfText(ops, "Nenhum produto cadastrado ainda.",
+          PDF_W / 2, el.yTop - 52, 13, true, PDF_GREEN, "center", tableW - 40);
+        pdfText(ops, "Cadastre produtos na aba Produtos para gerar o catálogo.",
+          PDF_W / 2, el.yTop - 72, 9.5, false, "#6B7670", "center", tableW - 40);
+      } else if(el.kind === "group"){
+        const y = el.yTop - 30;
+        pdfRect(ops, PDF_MARGIN, y, tableW, 30, PDF_GREEN);
+        pdfRect(ops, PDF_MARGIN + tableW - 90, y, 90, 30, PDF_ORANGE);
+        pdfText(ops, el.group.tipo || "Sem tipo", PDF_MARGIN + 12, y + 10,
+          13, true, "#FFFFFF", "left", tableW - 120);
+        pdfText(ops, el.group.items.length
+            + (el.group.items.length === 1 ? " produto" : " produtos"),
+          PDF_MARGIN + tableW - 12, y + 10, 10, true, "#FFFFFF", "right", 80);
+      } else {
+        el.items.forEach((p, i)=>{
+          catalogCard(ops, imageIndexes, p,
+            byProductId[p.id] == null ? null : byProductId[p.id],
+            PDF_MARGIN + i * (cardW + 11), el.yTop, cardW, includePrices, images);
+        });
+      }
+    });
+    pdfFooter(ops, pageIndex + 1, pages.length, generatedAt);
+    return { text: ops.join("\n"), imageIndexes: imageIndexes };
+  });
+  return buildPdfDocument(streams, "Catálogo de produtos", images);
+}
+function catalogFilename(){
+  const nome = normCity(currentCompanyName() || "empresa")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "empresa";
+  return "catalogo-" + nome + ".pdf";
+}
+async function generateCatalogPDF(){
+  const products = companyProducts();
+  if(!currentCompany()){ openCompanyPicker(); return; }
+  if(!products.length){
+    toast("Nenhum produto nesta empresa para o catálogo. Cadastre produtos primeiro.");
+    return;
+  }
+  const includePrices = document.getElementById("catalog-include-prices").checked;
+  toast("Gerando o catálogo…");
+  const prepared = await prepareCatalogImages(products);
+  const nome = ((data.config && data.config.nomeUsuario) || "").trim();
+  downloadFile(catalogFilename(), catalogPDF(products, {
+    companyName: currentCompanyName(),
+    representative: nome,
+    includePrices: includePrices,
+    images: prepared.images,
+    byProductId: prepared.byProductId
+  }), "application/pdf");
+}
+document.getElementById("btn-catalog-pdf").addEventListener("click", generateCatalogPDF);
 
 /* ============ Despesas diárias e km percorridos ============ */
 const DIAS_SEMANA = ["domingo","segunda-feira","terça-feira","quarta-feira",
@@ -4818,10 +5188,10 @@ function csvCell(v){
   return '"'+s+'"';
 }
 function clientsCSV(){
-  const rows = [["Empresa representada","Empresa/Cliente","CNPJ/CPF","Contato","Telefone","Endereco","Bairro","Cidade","CEP","Observacoes","Qtd visitas","Ultima visita","Proxima visita","Qtd pedidos","Total em pedidos (R$)"]];
+  const rows = [["Empresa representada","Empresa/Cliente","CNPJ/CPF","Contato","Telefone","E-mail","Endereco","Bairro","Cidade","CEP","Observacoes","Qtd visitas","Ultima visita","Proxima visita","Qtd pedidos","Total em pedidos (R$)"]];
   companyClients().forEach(c=>{
     const lv = lastVisit(c), nx = nextVisit(c);
-    rows.push([currentCompanyName(),c.empresa,c.cnpjCpf||"",c.contato,c.telefone,c.endereco,c.bairro||"",c.cidade,c.cep||"",c.obs,
+    rows.push([currentCompanyName(),c.empresa,c.cnpjCpf||"",c.contato,c.telefone,c.email||"",c.endereco,c.bairro||"",c.cidade,c.cep||"",c.obs,
       (c.visits||[]).length, lv?fmtDate(lv.data):"", nx?fmtDate(nx):"",
       clientOrdersCount(c), moneyCSV(clientOrdersTotal(c))]);
   });
@@ -4916,6 +5286,511 @@ document.getElementById("btn-csv-products").addEventListener("click", ()=>{
   if(!companyProducts().length){ toast("Nenhum produto nesta empresa para exportar."); return; }
   downloadFile("produtos.csv", productsCSV(), "text/csv");
 });
+
+/* ============ Importar de planilha CSV/XLSX (1.20) ============
+   Clientes e produtos da empresa atual, mesclando sem duplicar e
+   sem apagar nada. CSV com separador ; ou , (detectado), com ou
+   sem cabeçalho (colunas pelo nome parecido, ordem flexível; sem
+   cabeçalho, a ordem dos modelos). XLSX simples (primeira aba) é
+   lido no aparelho, sem biblioteca: ZIP + XML na mão. Linha com
+   problema não trava o resto: entra no resumo final. */
+const SHEET_CLIENT_FIELDS = ["empresa","cnpjCpf","telefone","email","endereco","cidade","bairro","cep","obs"];
+const SHEET_PRODUCT_FIELDS = ["codigo","nome","tipo","valor"];
+const SHEET_ALIASES = {
+  clientes: {
+    empresa: ["nome","cliente","empresa","empresa cliente","nome cliente","razao social","nome empresa","cliente empresa"],
+    cnpjCpf: ["cnpj","cpf","cnpj cpf","cpf cnpj","documento","doc","cnpj ou cpf"],
+    contato: ["contato","pessoa de contato","responsavel","comprador","nome contato"],
+    telefone: ["telefone","celular","whatsapp","fone","tel","telefone whatsapp","numero"],
+    email: ["email","e mail","correio","mail"],
+    endereco: ["endereco","rua","logradouro","endereco completo","endereco numero"],
+    cidade: ["cidade","municipio"],
+    bairro: ["bairro"],
+    cep: ["cep"],
+    obs: ["observacoes","observacao","obs","notas","nota","comentarios"]
+  },
+  produtos: {
+    codigo: ["codigo","cod","sku","referencia","ref","codigo produto","codigo do produto"],
+    nome: ["nome","produto","descricao","nome produto","nome do produto","item","descricao produto"],
+    tipo: ["tipo","categoria","grupo","familia","linha","tipo produto","tipo do produto"],
+    valor: ["valor","preco","valor unitario","preco unitario","valor venda","preco venda","vlr","valor r","preco r"]
+  }
+};
+const SHEET_IGNORE_HEADERS = ["empresa representada","representada","foto","qtd visitas",
+  "ultima visita","proxima visita","qtd pedidos","total em pedidos r","quantidade","qtd"];
+function sheetHeaderKey(v){
+  return normCity(v).replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+function detectCsvDelimiter(text){
+  const firstLine = String(text || "").replace(/^\uFEFF/, "")
+    .split(/\r\n|\r|\n/).find(l=> l.trim()) || "";
+  let semis = 0, commas = 0, tabs = 0, inQuotes = false;
+  for(const ch of firstLine){
+    if(ch === '"') inQuotes = !inQuotes;
+    else if(!inQuotes && ch === ";") semis++;
+    else if(!inQuotes && ch === ",") commas++;
+    else if(!inQuotes && ch === "\t") tabs++;
+  }
+  if(tabs > semis && tabs > commas) return "\t";
+  return semis >= commas ? ";" : ",";
+}
+function parseCSVRows(text){
+  const clean = String(text == null ? "" : text).replace(/^\uFEFF/, "");
+  const delimiter = detectCsvDelimiter(clean);
+  const rows = [];
+  let row = [], field = "", inQuotes = false, line = 1, rowLine = 1;
+  function endField(){ row.push(field); field = ""; }
+  function endRow(){
+    endField();
+    rows.push({ line: rowLine, cells: row });
+    row = [];
+  }
+  for(let i = 0; i < clean.length; i++){
+    const ch = clean[i];
+    if(inQuotes){
+      if(ch === '"'){
+        if(clean[i + 1] === '"'){ field += '"'; i++; }
+        else inQuotes = false;
+      } else {
+        if(ch === "\n") line++;
+        field += ch;
+      }
+    } else if(ch === '"' && field === ""){
+      inQuotes = true;
+    } else if(ch === delimiter){
+      endField();
+    } else if(ch === "\r" || ch === "\n"){
+      if(ch === "\r" && clean[i + 1] === "\n") i++;
+      endRow();
+      line++;
+      rowLine = line;
+    } else {
+      field += ch;
+    }
+  }
+  if(field !== "" || row.length) endRow();
+  return rows;
+}
+function sheetColumnMap(kind, headerCells){
+  const aliases = SHEET_ALIASES[kind];
+  const map = {};
+  const used = {};
+  let matched = 0;
+  (headerCells || []).forEach((cell, idx)=>{
+    const key = sheetHeaderKey(cell);
+    if(!key || SHEET_IGNORE_HEADERS.includes(key)) return;
+    for(const field of Object.keys(aliases)){
+      if(!used[field] && aliases[field].includes(key)){
+        map[idx] = field;
+        used[field] = true;
+        matched++;
+        break;
+      }
+    }
+  });
+  return { map: map, matched: matched, hasName: !!used[kind === "clientes" ? "empresa" : "nome"] };
+}
+function sheetRowsToRecords(kind, rows){
+  /* rows: [{line, cells}] -> {records:[{line, values}], error} */
+  const nonEmpty = (rows || []).filter(r=>
+    (r.cells || []).some(c=> String(c == null ? "" : c).trim() !== ""));
+  if(!nonEmpty.length) return { records: [], error: "A planilha está vazia." };
+  const first = nonEmpty[0];
+  const header = sheetColumnMap(kind, first.cells);
+  const isHeader = header.hasName && (header.matched >= 2 || first.cells.length === 1);
+  let map, dataRows;
+  if(isHeader){
+    map = header.map;
+    dataRows = nonEmpty.slice(1);
+  } else if(header.matched >= 2 && !header.hasName){
+    return { records: [], error: "Não achei a coluna "
+      + (kind === "clientes" ? "Nome (do cliente)" : "Nome (do produto)")
+      + " no cabeçalho da planilha. Confira a primeira linha ou baixe o modelo em Ajustes." };
+  } else {
+    const fields = kind === "clientes" ? SHEET_CLIENT_FIELDS : SHEET_PRODUCT_FIELDS;
+    map = {};
+    fields.forEach((f, i)=> map[i] = f);
+    dataRows = nonEmpty;
+  }
+  const records = dataRows.map(r=>{
+    const values = {};
+    Object.keys(map).forEach(idx=>{
+      values[map[idx]] = String(r.cells[idx] == null ? "" : r.cells[idx]).trim();
+    });
+    return { line: r.line, values: values };
+  });
+  return { records: records, error: null, hadHeader: isHeader };
+}
+function parseSheetMoney(raw){
+  /* Aceita 25,90 / 25.90 / 1.234,56 / R$ 1.234,56 / 1234. Retorna
+     null quando o texto não é um valor válido. */
+  let s = String(raw == null ? "" : raw).trim().replace(/R\$/gi, "").replace(/\s/g, "");
+  if(!s) return null;
+  if(/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))
+    s = s.replace(/\./g, "").replace(",", ".");
+  else if(/^\d+(,\d{1,2})?$/.test(s))
+    s = s.replace(",", ".");
+  else if(!/^\d+(\.\d{1,2})?$/.test(s))
+    return null;
+  const n = parseFloat(s);
+  return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+}
+function sheetClientKeyByDoc(c){
+  const digits = String((c && c.cnpjCpf) || "").replace(/\D/g, "");
+  return digits.length >= 11 ? digits : "";
+}
+function sheetClientKeyByName(c){
+  return normCity(c && c.empresa).replace(/\s+/g, " ")
+    + "|" + normCity(c && c.cidade).replace(/\s+/g, " ");
+}
+function importSheetClients(records){
+  const result = { novos: 0, existentes: 0, problemas: [] };
+  records.forEach(rec=>{
+    const v = rec.values;
+    const nome = String(v.empresa || "").trim();
+    if(!nome){
+      result.problemas.push("Linha " + rec.line + ": sem nome do cliente.");
+      return;
+    }
+    const email = String(v.email || "").trim();
+    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      result.problemas.push("Linha " + rec.line + ": e-mail inválido (" + email + ").");
+      return;
+    }
+    const incoming = {
+      empresa: nome,
+      cnpjCpf: formatDoc(v.cnpjCpf || "") || String(v.cnpjCpf || "").trim(),
+      contato: String(v.contato || "").trim(),
+      telefone: String(v.telefone || "").trim(),
+      email: email,
+      endereco: String(v.endereco || "").trim(),
+      bairro: String(v.bairro || "").trim(),
+      cidade: String(v.cidade || "").trim(),
+      cep: formatCep(v.cep || ""),
+      obs: String(v.obs || "").trim()
+    };
+    const docKey = sheetClientKeyByDoc(incoming);
+    const existing = companyClients().find(c=>
+      (docKey && sheetClientKeyByDoc(c) === docKey)
+      || sheetClientKeyByName(c) === sheetClientKeyByName(incoming));
+    if(existing){
+      /* Mescla: atualiza só o que veio preenchido; visitas intactas. */
+      Object.keys(incoming).forEach(k=>{
+        if(incoming[k]) existing[k] = incoming[k];
+      });
+      result.existentes++;
+    } else {
+      data.clients.push(Object.assign(
+        { id: uid(), empresaId: currentCompanyId, createdAt: todayISO(), visits: [] },
+        incoming));
+      result.novos++;
+    }
+  });
+  return result;
+}
+function importSheetProducts(records){
+  const result = { novos: 0, existentes: 0, problemas: [] };
+  records.forEach(rec=>{
+    const v = rec.values;
+    const nome = String(v.nome || "").trim();
+    if(!nome){
+      result.problemas.push("Linha " + rec.line + ": sem nome do produto.");
+      return;
+    }
+    const valorRaw = String(v.valor || "").trim();
+    let valor = null;
+    if(valorRaw){
+      valor = parseSheetMoney(valorRaw);
+      if(valor == null){
+        result.problemas.push("Linha " + rec.line + ": valor inválido (" + valorRaw + ").");
+        return;
+      }
+    }
+    const codigo = String(v.codigo || "").trim();
+    const tipo = cleanTypeName(v.tipo || "");
+    const existing = companyProducts().find(p=>{
+      if(codigo && normSearch(p.codigo) === normSearch(codigo)) return true;
+      if(normProductName(p.nome) !== normProductName(nome)) return false;
+      return !codigo || !String(p.codigo || "").trim()
+        || normSearch(p.codigo) === normSearch(codigo);
+    });
+    if(existing){
+      if(codigo) existing.codigo = codigo;
+      existing.nome = nome;
+      if(tipo) existing.tipo = ensureCompanyProductType(tipo);
+      if(valor != null) existing.valor = valor;
+      result.existentes++;
+    } else {
+      data.produtos = data.produtos || [];
+      data.produtos.push({
+        id: uid(), empresaId: currentCompanyId, codigo: codigo, nome: nome,
+        valor: valor == null ? 0 : valor,
+        tipo: tipo ? ensureCompanyProductType(tipo) : ""
+      });
+      result.novos++;
+    }
+  });
+  return result;
+}
+function sheetImportSummary(kind, result){
+  const rotulo = kind === "clientes" ? "clientes" : "produtos";
+  return "Importação de " + rotulo + " concluída para a empresa "
+    + currentCompanyName() + ": "
+    + result.novos + (result.novos === 1 ? " novo" : " novos") + ", "
+    + result.existentes + (result.existentes === 1 ? " já existia" : " já existiam") + ", "
+    + result.problemas.length
+    + (result.problemas.length === 1 ? " linha com problema" : " linhas com problema") + ".";
+}
+function showSheetImportResult(kind, result, error){
+  const box = document.getElementById("sheet-import-result");
+  if(error){
+    if(box){
+      box.innerHTML = "⚠️ " + esc(error);
+      box.classList.remove("hidden");
+    }
+    toast(error);
+    return;
+  }
+  const summary = sheetImportSummary(kind, result);
+  if(box){
+    let html = "✅ " + esc(summary);
+    if(result.problemas.length){
+      html += "<ul>" + result.problemas.slice(0, 20)
+        .map(p=> "<li>" + esc(p) + "</li>").join("")
+        + (result.problemas.length > 20
+            ? "<li>…e mais " + (result.problemas.length - 20) + " linhas com problema.</li>"
+            : "")
+        + "</ul>";
+    }
+    box.innerHTML = html;
+    box.classList.remove("hidden");
+  }
+  toast(summary);
+}
+function applySheetImport(kind, rows){
+  if(!currentCompany()){
+    toast("Escolha uma empresa antes de importar a planilha.");
+    openCompanyPicker();
+    return null;
+  }
+  const parsed = sheetRowsToRecords(kind, rows);
+  if(parsed.error){
+    showSheetImportResult(kind, null, parsed.error);
+    return null;
+  }
+  if(!parsed.records.length){
+    showSheetImportResult(kind, null,
+      "A planilha não tem linhas de dados para importar.");
+    return null;
+  }
+  const before = JSON.stringify(data);
+  const result = kind === "clientes"
+    ? importSheetClients(parsed.records)
+    : importSheetProducts(parsed.records);
+  try {
+    save();
+  } catch(e){
+    data = JSON.parse(before);
+    showSheetImportResult(kind, null,
+      "Não foi possível salvar a importação (sem espaço no aparelho?). Nada foi alterado.");
+    return null;
+  }
+  renderCompanyScopedViews();
+  showSheetImportResult(kind, result, null);
+  return result;
+}
+function importSheetText(kind, text){
+  return applySheetImport(kind, parseCSVRows(text));
+}
+/* --- XLSX simples: ZIP (stored/deflate) + XML da primeira aba --- */
+function xlsxXmlDecode(s){
+  return String(s == null ? "" : s)
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-fA-F]+);/g, (m, h)=> String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (m, d)=> String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&amp;/g, "&");
+}
+async function xlsxInflate(bytes){
+  if(typeof DecompressionStream === "undefined")
+    throw new Error("xlsx-sem-suporte");
+  const stream = new Blob([bytes]).stream()
+    .pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function xlsxEntries(buffer){
+  const bytes = new Uint8Array(buffer);
+  const view = new DataView(buffer);
+  let eocd = -1;
+  for(let i = bytes.length - 22; i >= 0 && i >= bytes.length - 66000; i--){
+    if(view.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if(eocd < 0) throw new Error("xlsx-invalido");
+  const count = view.getUint16(eocd + 10, true);
+  let offset = view.getUint32(eocd + 16, true);
+  const entries = {};
+  for(let n = 0; n < count; n++){
+    if(view.getUint32(offset, true) !== 0x02014b50) throw new Error("xlsx-invalido");
+    const method = view.getUint16(offset + 10, true);
+    const compSize = view.getUint32(offset + 20, true);
+    const nameLen = view.getUint16(offset + 28, true);
+    const extraLen = view.getUint16(offset + 30, true);
+    const commentLen = view.getUint16(offset + 32, true);
+    const localOffset = view.getUint32(offset + 42, true);
+    const name = new TextDecoder().decode(
+      bytes.subarray(offset + 46, offset + 46 + nameLen));
+    const localNameLen = view.getUint16(localOffset + 26, true);
+    const localExtraLen = view.getUint16(localOffset + 28, true);
+    const dataStart = localOffset + 30 + localNameLen + localExtraLen;
+    const comp = bytes.subarray(dataStart, dataStart + compSize);
+    entries[name] = method === 0 ? comp
+      : method === 8 ? await xlsxInflate(comp)
+      : null;
+    offset += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+function xlsxColumnIndex(ref){
+  const letters = String(ref || "").match(/^[A-Z]+/i);
+  if(!letters) return 0;
+  let idx = 0;
+  for(const ch of letters[0].toUpperCase())
+    idx = idx * 26 + (ch.charCodeAt(0) - 64);
+  return idx - 1;
+}
+async function parseXlsxRows(buffer){
+  const entries = await xlsxEntries(buffer);
+  const text = name=> entries[name]
+    ? new TextDecoder().decode(entries[name]) : "";
+  const shared = [];
+  const sharedXml = text("xl/sharedStrings.xml");
+  if(sharedXml){
+    const siRe = /<si>([\s\S]*?)<\/si>/g;
+    let m;
+    while((m = siRe.exec(sharedXml))){
+      const parts = [];
+      const tRe = /<t[^>]*>([\s\S]*?)<\/t>/g;
+      let t;
+      while((t = tRe.exec(m[1]))) parts.push(xlsxXmlDecode(t[1]));
+      shared.push(parts.join(""));
+    }
+  }
+  /* Primeira aba: workbook.xml + rels; sem isso, sheet1.xml. */
+  let sheetName = "xl/worksheets/sheet1.xml";
+  const workbook = text("xl/workbook.xml");
+  const rels = text("xl/_rels/workbook.xml.rels");
+  const firstSheet = workbook.match(/<sheet[^>]*r:id="([^"]+)"/);
+  if(firstSheet && rels){
+    const relRe = new RegExp('Id="' + firstSheet[1] + '"[^>]*Target="([^"]+)"');
+    const rel = rels.match(relRe)
+      || rels.match(new RegExp('Target="([^"]+)"[^>]*Id="' + firstSheet[1] + '"'));
+    if(rel){
+      let target = rel[1].replace(/^\//, "");
+      if(!target.startsWith("xl/")) target = "xl/" + target;
+      sheetName = target.replace("xl/xl/", "xl/");
+    }
+  }
+  const sheetXml = text(sheetName);
+  if(!sheetXml) throw new Error("xlsx-invalido");
+  const rows = [];
+  const rowRe = /<row[^>]*?(?:\sr="(\d+)")?[^>]*>([\s\S]*?)<\/row>/g;
+  let rowMatch, fallbackLine = 0;
+  while((rowMatch = rowRe.exec(sheetXml))){
+    fallbackLine++;
+    const line = rowMatch[1] ? parseInt(rowMatch[1], 10) : fallbackLine;
+    const cells = [];
+    const cellRe = /<c\s+([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+    let cellMatch, nextCol = 0;
+    while((cellMatch = cellRe.exec(rowMatch[2]))){
+      const attrs = cellMatch[1] || "";
+      const inner = cellMatch[2] || "";
+      const ref = (attrs.match(/(?:^|\s)r="([A-Z]+\d+)"/i) || [])[1];
+      const col = ref ? xlsxColumnIndex(ref) : nextCol;
+      nextCol = col + 1;
+      const type = (attrs.match(/(?:^|\s)t="([^"]+)"/) || [])[1] || "";
+      let value = "";
+      if(type === "inlineStr"){
+        const parts = [];
+        const tRe = /<t[^>]*>([\s\S]*?)<\/t>/g;
+        let t;
+        while((t = tRe.exec(inner))) parts.push(xlsxXmlDecode(t[1]));
+        value = parts.join("");
+      } else {
+        const v = inner.match(/<v>([\s\S]*?)<\/v>/);
+        if(v){
+          value = xlsxXmlDecode(v[1]);
+          if(type === "s") value = shared[parseInt(value, 10)] || "";
+          else if(type === "b") value = value === "1" ? "Sim" : "Não";
+        }
+      }
+      cells[col] = value;
+    }
+    for(let i = 0; i < cells.length; i++)
+      if(cells[i] == null) cells[i] = "";
+    rows.push({ line: line, cells: cells });
+  }
+  return rows;
+}
+function decodeSheetText(buffer){
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(buffer);
+  } catch(e){
+    /* CSV salvo pelo Excel em Windows-1252 (acentos) */
+    return new TextDecoder("windows-1252").decode(buffer);
+  }
+}
+async function handleSheetFile(kind, file){
+  if(!file) return;
+  try {
+    const buffer = await file.arrayBuffer();
+    const head = new Uint8Array(buffer.slice(0, 2));
+    const isXlsx = /\.xlsx$/i.test(file.name || "")
+      || (head[0] === 0x50 && head[1] === 0x4B);
+    if(isXlsx){
+      applySheetImport(kind, await parseXlsxRows(buffer));
+    } else {
+      importSheetText(kind, decodeSheetText(buffer));
+    }
+  } catch(e){
+    showSheetImportResult(kind, null,
+      "Não consegui ler essa planilha. Confira se é um CSV ou XLSX simples "
+      + "(primeira aba) — ou salve como CSV no Excel e tente de novo. Nada foi alterado.");
+  }
+}
+function sheetTemplateCSV(kind){
+  const header = kind === "clientes"
+    ? ["Nome","CNPJ/CPF","Telefone","E-mail","Endereço","Cidade","Bairro","CEP","Observações"]
+    : ["Código","Nome","Tipo","Valor"];
+  return header.map(csvCell).join(";");
+}
+function pickSheetFile(kind){
+  if(!currentCompany()){
+    toast("Escolha uma empresa antes de importar a planilha.");
+    openCompanyPicker();
+    return;
+  }
+  document.getElementById(kind === "clientes"
+    ? "file-sheet-clients" : "file-sheet-products").click();
+}
+["btn-import-clients-sheet","btn-import-clients-sheet-2"].forEach(id=>
+  document.getElementById(id).addEventListener("click", ()=> pickSheetFile("clientes")));
+["btn-import-products-sheet","btn-import-products-sheet-2"].forEach(id=>
+  document.getElementById(id).addEventListener("click", ()=> pickSheetFile("produtos")));
+document.getElementById("btn-template-clients").addEventListener("click", ()=>
+  downloadFile("modelo-clientes.csv", sheetTemplateCSV("clientes"), "text/csv"));
+document.getElementById("btn-template-products").addEventListener("click", ()=>
+  downloadFile("modelo-produtos.csv", sheetTemplateCSV("produtos"), "text/csv"));
+document.getElementById("file-sheet-clients").addEventListener("change", e=>{
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  handleSheetFile("clientes", file);
+});
+document.getElementById("file-sheet-products").addEventListener("change", e=>{
+  const file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  handleSheetFile("produtos", file);
+});
+
 /* ============ Backup: total, clientes e produtos ============
    Cada arquivo JSON leva "tipoBackup" ("total" | "clientes" |
    "produtos"), "app", "versaoApp" e "geradoEm", para qualquer
@@ -5338,6 +6213,8 @@ document.getElementById("file-restore").addEventListener("change", e => {
    chave privada do Alessandro. Aqui dentro fica só a chave pública,
    que confere a assinatura sem internet e sem servidor. */
 const LICENSE_KEY = "alvo_licenca_v1";
+const TRIAL_KEY = "alvo_teste_gratis_v1"; /* fora dos backups, junto da licença */
+const TRIAL_DAYS = 7;
 const LICENSE_PUB_X = "bd71acdd746f410241abf0de078667bde50379a14c483351170b1e6600fcc76f";
 const LICENSE_PUB_Y = "11ed789778760e7b2124858784ad39e26f8830eca0ce11e51b3d79dfb3b7306e";
 let licenseInfo = null;
@@ -5489,6 +6366,106 @@ function licVerifyCode(code, pubXHex, pubYHex, todayISO){
 }
 /* LICENCA-PURA-FIM */
 
+
+/* ============ Teste grátis de 7 dias (1.20) ============
+   Uma vez por aparelho/instalação: o registro fica fora dos
+   backups (junto da licença), então importar backup não renova
+   o teste. Vencido, volta para a ativação sem perder dados. */
+function trialLoad(){
+  try {
+    const raw = localStorage.getItem(TRIAL_KEY);
+    if(!raw) return null;
+    const saved = JSON.parse(raw);
+    const inicio = saved && Date.parse(saved.inicio);
+    const fim = saved && Date.parse(saved.fim);
+    if(!isFinite(inicio) || !isFinite(fim) || fim <= inicio)
+      return { invalido: true }; /* registro existe: teste já usado */
+    return { inicio: inicio, fim: fim };
+  } catch(e){
+    return { invalido: true };
+  }
+}
+function trialState(now){
+  const trial = trialLoad();
+  if(!trial) return { status: "none", daysLeft: 0 };
+  if(trial.invalido) return { status: "expired", daysLeft: 0 };
+  const t = now == null ? Date.now() : now;
+  if(t >= trial.fim)
+    return { status: "expired", daysLeft: 0, inicio: trial.inicio, fim: trial.fim };
+  return {
+    status: "active",
+    daysLeft: Math.min(TRIAL_DAYS,
+      Math.max(1, Math.ceil((trial.fim - t) / 86400000))),
+    inicio: trial.inicio, fim: trial.fim
+  };
+}
+function trialActive(){ return trialState().status === "active"; }
+function hasAccess(){ return !!licenseInfo || trialActive(); }
+function trialDaysText(days){
+  return days === 1 ? "falta 1 dia" : "faltam " + days + " dias";
+}
+function trialBannerHtml(){
+  if(licenseInfo) return "";
+  const state = trialState();
+  if(state.status !== "active") return "";
+  return '<div class="trial-banner"><span>🎁 <b>Teste grátis: '
+    + trialDaysText(state.daysLeft)
+    + '</b> — ative sua licença para continuar usando o ALVo depois do teste.</span>'
+    + '<button type="button" class="btn small primary" data-trial-activate="1">🔑 Ativar licença</button></div>';
+}
+function attachTrialButtons(root){
+  if(!root) return;
+  root.querySelectorAll("[data-trial-activate]").forEach(b=>
+    b.addEventListener("click", ()=>{
+      document.getElementById("license-code").value = "";
+      showActivation("Você está no teste grátis ("
+        + trialDaysText(trialState().daysLeft)
+        + "). Cole o código de ativação para liberar o ALVo de vez — seus dados continuam os mesmos.");
+    }));
+}
+function trialEndDateText(state){
+  const d = new Date(state.fim);
+  const p = n=> String(n).padStart(2, "0");
+  return licFmtDate(d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()));
+}
+function trialExpiredMessage(){
+  if(licenseInfo) return null;
+  return trialState().status === "expired"
+    ? "Seu teste grátis de 7 dias terminou. Cole o código de ativação para continuar usando o ALVo — seus dados continuam guardados neste aparelho, do jeitinho que você deixou."
+    : null;
+}
+function licenseFooterSuffix(){
+  if(licenseInfo) return " • Licenciado para " + licenseInfo.nome;
+  if(trialActive()) return " • Versão de teste";
+  return "";
+}
+function startTrial(){
+  if(licenseInfo || trialState().status !== "none"){
+    showActivation(trialExpiredMessage());
+    return false;
+  }
+  const inicio = Date.now();
+  const fim = inicio + TRIAL_DAYS * 86400000;
+  try {
+    localStorage.setItem(TRIAL_KEY, JSON.stringify({
+      inicio: new Date(inicio).toISOString(),
+      fim: new Date(fim).toISOString()
+    }));
+  } catch(e){ /* sem armazenamento, o teste vale nesta abertura */ }
+  document.getElementById("trial-card").classList.add("hidden");
+  renderFooterLicense();
+  renderLicenseSettings();
+  toast("🎁 Teste grátis ativado: 7 dias de ALVo completo. Bom trabalho!");
+  if(appStarted){
+    renderCompanyScopedViews();
+    openCompanyPicker();
+  } else {
+    startApp();
+  }
+  return true;
+}
+document.getElementById("btn-trial-start").addEventListener("click", startTrial);
+
 function licTodayISO(){
   const d = new Date();
   const p = n => String(n).padStart(2, "0");
@@ -5530,7 +6507,9 @@ function renderFooterLicense(){
   if(!el) return;
   el.innerHTML = licenseInfo
     ? '<span class="sep">•</span>Licenciado para <b>' + esc(licenseInfo.nome) + "</b>"
-    : "";
+    : trialActive()
+      ? '<span class="sep">•</span><b>Versão de teste</b>'
+      : "";
 }
 function licFmtDate(iso){
   if(!iso) return "";
@@ -5540,8 +6519,19 @@ function licFmtDate(iso){
 function renderLicenseSettings(){
   const box = document.getElementById("license-info");
   if(!box) return;
+  const changeBtn = document.getElementById("btn-license-change");
+  const removeBtn = document.getElementById("btn-license-remove");
+  if(changeBtn) changeBtn.textContent = licenseInfo ? "🔑 Trocar licença" : "🔑 Ativar licença";
+  if(removeBtn) removeBtn.classList.toggle("hidden", !licenseInfo);
   if(!licenseInfo){
-    box.innerHTML = "<p class=\"hint\">Nenhuma licença ativa neste aparelho.</p>";
+    const state = trialState();
+    box.innerHTML = state.status === "active"
+      ? trialBannerHtml()
+        + "<p class=\"hint\">Você está usando a <b>versão de teste</b> (teste grátis de 7 dias, até "
+        + trialEndDateText(state)
+        + "). Ative sua licença para continuar depois do teste, sem perder nenhum dado.</p>"
+      : "<p class=\"hint\">Nenhuma licença ativa neste aparelho.</p>";
+    attachTrialButtons(box);
     return;
   }
   box.innerHTML =
@@ -5560,7 +6550,10 @@ function showActivation(message){
     msg.classList.add("hidden");
   }
   document.getElementById("btn-activation-back")
-    .classList.toggle("hidden", !licenseInfo);
+    .classList.toggle("hidden", !hasAccess());
+  document.getElementById("trial-card")
+    .classList.toggle("hidden", !!licenseInfo || trialState().status !== "none");
+  renderFooterLicense();
   show("view-activation");
 }
 function startApp(){
@@ -5583,6 +6576,7 @@ function licActivate(code){
     return false;
   }
   licSave(String(code).replace(/\s+/g, ""), res.info);
+  document.getElementById("license-code").value = "";
   toast("✅ ALVo ativado para " + res.info.nome + ". Bom trabalho!");
   if(appStarted){
     renderCompanyScopedViews();
@@ -5621,18 +6615,28 @@ document.getElementById("file-license").addEventListener("change", e=>{
   reader.readAsText(file);
 });
 document.getElementById("btn-activation-back").addEventListener("click", ()=>{
-  if(licenseInfo) openCompanyPicker();
+  if(hasAccess()) openCompanyPicker();
 });
 document.getElementById("btn-license-change").addEventListener("click", ()=>{
   document.getElementById("license-code").value = "";
-  showActivation("Cole o novo código de ativação. A licença atual continua valendo até o novo código ser aceito.");
+  showActivation(licenseInfo
+    ? "Cole o novo código de ativação. A licença atual continua valendo até o novo código ser aceito."
+    : "Cole o código de ativação para liberar o ALVo de vez. Seus dados continuam os mesmos.");
 });
 document.getElementById("btn-license-remove").addEventListener("click", ()=>{
   if(!confirm("Remover a licença deste aparelho? O ALVo vai pedir ativação de novo na próxima abertura. Seus dados (clientes, visitas, produtos) NÃO são apagados."))
     return;
   licClear();
   toast("Licença removida deste aparelho.");
-  showActivation("Licença removida. Cole um código válido para usar o ALVo neste aparelho. Seus dados continuam guardados.");
+  if(trialActive()){
+    renderCompanyScopedViews();
+    openCompanyPicker();
+    toast("Licença removida. Você continua no teste grátis ("
+      + trialDaysText(trialState().daysLeft) + ").");
+  } else {
+    showActivation(trialExpiredMessage()
+      || "Licença removida. Cole um código válido para usar o ALVo neste aparelho. Seus dados continuam guardados.");
+  }
 });
 
 
@@ -5719,11 +6723,14 @@ renderInstallCards();
     licenseInfo = stored.info;
     renderFooterLicense();
     startApp();
+  } else if(trialActive()){
+    renderFooterLicense();
+    startApp();
   } else if(stored && stored.expirada){
     showActivation("Sua licença venceu em " + licFmtDate(stored.info.validade)
       + ". Cole um código novo para continuar usando o ALVo. Seus dados continuam guardados neste aparelho.");
   } else {
-    showActivation();
+    showActivation(trialExpiredMessage());
   }
 })();
 </script>

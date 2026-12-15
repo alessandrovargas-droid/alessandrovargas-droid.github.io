@@ -2,7 +2,9 @@
 
 Esta é a versão do **ALVo** para usar no iPhone pelo navegador: clientes,
 visitas, pedidos, produtos, despesas, km e relatórios de vendas externas,
-funcionando offline depois da primeira abertura.
+funcionando offline depois da primeira abertura. Na primeira abertura,
+dá para **testar grátis por 7 dias** sem código ou ativar com o código
+de licença.
 
 **Os dados ficam somente no aparelho de quem usa.** Nada é enviado para
 servidor nenhum: este endereço só entrega o aplicativo vazio, e cada pessoa
